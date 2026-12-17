@@ -27,10 +27,11 @@ export type WalkTowardStep = WalkPoint & {
 
 export const ISLAND_RADIUS = 14.2;
 export const WALK_SPEED = 4.2;
+export const TURN_SPEED = 2.15;
 export const BUILDING_RADIUS = 2.35;
 export const ENTER_RADIUS = 3.35;
 export const ARRIVE_DISTANCE = 0.12;
-export const SPAWN: WalkPoint = { x: 0, z: 5.4 };
+export const SPAWN: WalkPoint = { x: 0, z: 10.2 };
 
 function clampToIsland(point: WalkPoint): WalkPoint {
   const distance = Math.hypot(point.x, point.z);
@@ -69,6 +70,10 @@ function rotateInput(input: WalkInput, yaw: number): WalkInput {
     x: x * cos + forward * sin,
     z: x * sin - forward * cos,
   };
+}
+
+export function turnYaw(yaw: number, turn: number, delta: number): number {
+  return yaw + turn * TURN_SPEED * Math.max(delta, 0);
 }
 
 export function stepWalk(

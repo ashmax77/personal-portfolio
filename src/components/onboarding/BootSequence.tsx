@@ -142,7 +142,7 @@ export default function BootSequence({
                 SYSTEM READY.
               </p>
               <p className="pt-2 text-lg font-semibold text-slate-50 sm:text-xl">
-                Welcome, Explorer!
+                Take a look at Ashen&apos;s World, then walk it yourself.
               </p>
             </>
           )}

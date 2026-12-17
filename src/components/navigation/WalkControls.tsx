@@ -8,9 +8,9 @@ type WalkControlsProps = {
 
 const BUTTONS = [
   { id: "forward", label: "Walk forward", icon: ChevronUp, className: "col-start-2" },
-  { id: "left", label: "Walk left", icon: ChevronLeft, className: "col-start-1 row-start-2" },
+  { id: "left", label: "Turn left", icon: ChevronLeft, className: "col-start-1 row-start-2" },
   { id: "back", label: "Walk back", icon: ChevronDown, className: "col-start-2 row-start-2" },
-  { id: "right", label: "Walk right", icon: ChevronRight, className: "col-start-3 row-start-2" },
+  { id: "right", label: "Turn right", icon: ChevronRight, className: "col-start-3 row-start-2" },
 ] as const;
 
 export default function WalkControls({ onHold }: WalkControlsProps) {

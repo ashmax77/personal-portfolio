@@ -6,9 +6,11 @@ import {
   ISLAND_RADIUS,
   SPAWN,
   WALK_SPEED,
+  TURN_SPEED,
   nearestBuilding,
   stepToward,
   stepWalk,
+  turnYaw,
   type WalkObstacle,
 } from "./walk.ts";
 
@@ -45,6 +47,11 @@ test("walking up to a building selects that building", () => {
   const far = nearestBuilding({ x: 0, z: ENTER_RADIUS + 1 }, [hq], ENTER_RADIUS);
   assert.equal(near, "developer-hq");
   assert.equal(far, null);
+});
+
+test("turning right changes the facing without walking", () => {
+  const next = turnYaw(0, 1, 0.5);
+  assert.ok(Math.abs(next - TURN_SPEED * 0.5) < 0.001);
 });
 
 test("auto-walk moves closer to a destination and stops on arrival", () => {

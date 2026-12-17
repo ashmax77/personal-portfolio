@@ -255,7 +255,7 @@ export default function WorldHUD({
 
           <p className="hud-panel hidden items-center gap-2 rounded-lg px-3 py-2 font-mono text-[11px] text-slate-400 lg:flex">
             <MousePointerClick className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
-            WASD or arrows to walk · Approach a building to open it
+            Arrows walk and turn · Approach a building to open it
           </p>
         </div>
       </div>

@@ -11,6 +11,7 @@ import {
   ENTER_RADIUS,
   SPAWN,
   approachPoint,
+  turnYaw,
   nearestBuilding,
   stepToward,
   stepWalk,
@@ -24,7 +25,6 @@ import WorldCamera from "./WorldCamera";
 import WorldErrorBoundary from "./WorldErrorBoundary";
 import WorldLocations from "./WorldLocations";
 import WorldModel, { MODEL_URL } from "./WorldModel";
-import WalkableMan from "./WalkableMan";
 
 export type PlayerPose = WalkPoint & { yaw: number; moving: boolean };
 
@@ -33,7 +33,6 @@ type WorldCanvasProps = {
   resetTrigger: number;
   timeOfDay: TimeOfDay;
   ecoMode: boolean;
-  panelOpen: boolean;
   inputRef: RefObject<WalkInput>;
   targetRef: RefObject<LocationId | null>;
   playerRef: RefObject<PlayerPose>;
@@ -196,14 +195,12 @@ const OBSTACLES: WalkObstacle[] = destinations.map((destination) => ({
 
 function Walker({
   resetTrigger,
-  animate,
   inputRef,
   targetRef,
   playerRef,
   onNearby,
 }: {
   resetTrigger: number;
-  animate: boolean;
   inputRef: RefObject<WalkInput>;
   targetRef: RefObject<LocationId | null>;
   playerRef: RefObject<PlayerPose>;
@@ -212,8 +209,6 @@ function Walker({
   const groupRef = useRef<THREE.Group>(null);
   const nearbyRef = useRef<LocationId | null>(null);
   const resetRef = useRef(resetTrigger);
-  const [moving, setMoving] = useState(false);
-
   useFrame((_, delta) => {
     const player = playerRef.current;
     if (!player) return;
@@ -245,10 +240,10 @@ function Walker({
       }
     } else {
       const input = inputRef.current ?? { x: 0, z: 0 };
-      const stepped = stepWalk(player, input, player.yaw, dt, OBSTACLES);
+      player.yaw = turnYaw(player.yaw, input.x, dt);
+      const stepped = stepWalk(player, { x: 0, z: input.z }, player.yaw, dt, OBSTACLES);
       player.x = stepped.x;
       player.z = stepped.z;
-      player.yaw = stepped.moving ? stepped.yaw : player.yaw;
       player.moving = stepped.moving;
     }
 
@@ -256,8 +251,6 @@ function Walker({
       groupRef.current.position.set(player.x, 0, player.z);
       groupRef.current.rotation.y = player.yaw;
     }
-    if (moving !== player.moving) setMoving(player.moving);
-
     const nearby = nearestBuilding(player, OBSTACLES, ENTER_RADIUS);
     if (nearby !== nearbyRef.current) {
       nearbyRef.current = nearby;
@@ -265,13 +258,7 @@ function Walker({
     }
   });
 
-  return (
-    <group ref={groupRef} position={[SPAWN.x, 0, SPAWN.z]} rotation={[0, 0, 0]}>
-      <group rotation={[0, Math.PI, 0]}>
-        <WalkableMan moving={moving} animate={animate} />
-      </group>
-    </group>
-  );
+  return <group ref={groupRef} position={[SPAWN.x, 0, SPAWN.z]} />;
 }
 
 export default function WorldCanvas({
@@ -279,7 +266,6 @@ export default function WorldCanvas({
   resetTrigger,
   timeOfDay,
   ecoMode,
-  panelOpen,
   inputRef,
   targetRef,
   playerRef,
@@ -320,7 +306,7 @@ export default function WorldCanvas({
     <Canvas
       className="touch-none"
       shadows
-      camera={{ position: [SPAWN.x, 6.4, SPAWN.z + 8.6], fov: 42, near: 0.1, far: 200 }}
+      camera={{ position: [SPAWN.x, 8.5, SPAWN.z + 10], fov: 68, near: 0.08, far: 200 }}
       dpr={[1, 1.5]}
       frameloop="always"
       gl={{
@@ -412,13 +398,12 @@ export default function WorldCanvas({
 
       <Walker
         resetTrigger={resetTrigger}
-        animate={shouldAnimate}
         inputRef={inputRef}
         targetRef={targetRef}
         playerRef={playerRef}
         onNearby={onNearby}
       />
-      <WorldCamera player={cameraPlayer} panelOpen={panelOpen} />
+      <WorldCamera player={cameraPlayer} resetTrigger={resetTrigger} />
     </Canvas>
   );
 }

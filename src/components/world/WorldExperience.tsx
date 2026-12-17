@@ -207,7 +207,6 @@ export default function WorldExperience() {
               resetTrigger={resetTrigger}
               timeOfDay={timeOfDay}
               ecoMode={ecoMode}
-              panelOpen={selectedId !== null}
               inputRef={inputRef}
               targetRef={targetRef}
               playerRef={playerRef}
