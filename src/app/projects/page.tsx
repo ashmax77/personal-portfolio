@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { FolderGit2 } from "lucide-react";
 import PageShell from "@/components/common/PageShell";
-import ProjectCard from "@/components/projects/ProjectCard";
-import { projects } from "@/content/projects";
+import ProjectsArchive from "@/components/projects/ProjectsArchive";
 
 export const metadata: Metadata = {
   title: "Projects & Case Studies",
   description:
-    "Engineering case studies, system architectures, and personal contributions across full-stack, mobile, and AI web applications.",
+    "Engineering case studies across Software Engineer, ML Engineer, and AI Engineer work, including system architecture and personal contributions.",
 };
 
 export default function ProjectsPage() {
@@ -26,11 +25,7 @@ export default function ProjectsPage() {
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
+        <ProjectsArchive />
       </div>
     </PageShell>
   );

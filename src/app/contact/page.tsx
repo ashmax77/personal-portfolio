@@ -19,7 +19,7 @@ export default function ContactPage() {
             Get in Touch
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
-            Open to software engineering internships, collaborative full-stack builds, and
+            Open to Software Engineering and AI/ML internships, collaborative builds, and
             technical conversations.
           </p>
         </div>

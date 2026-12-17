@@ -6,15 +6,15 @@ import type { ProfileData } from "@/types/portfolio";
 export const profile: ProfileData = {
   name: "Ashen Imalsha",
   handle: "ashmax77",
-  role: "Full-Stack Software Engineer",
+  role: "Software Engineer · ML Engineer · AI Engineer",
   tagline: "Building software that feels engineered — and explorable.",
   bio: [
-    "I design and build full-stack web applications, RESTful backend services, and lightweight interactive 3D experiences with TypeScript, Next.js, Spring Boot, and PostgreSQL.",
-    "Across team leadership and independent builds, I focus on clean system architecture, clear API contracts, and interfaces that remain fast and accessible on every device.",
+    "I design and build software systems, machine learning models, and applied AI assistants, including full-stack applications, model evaluation, retrieval pipelines, and product interfaces.",
+    "Across team leadership and independent builds, I focus on clear system boundaries, measurable model behavior, and interfaces that remain fast and accessible on every device.",
   ],
   location: "Sri Lanka",
-  availability: "Open to Software Engineering Opportunities",
-  interests: ["Full-Stack Architecture", "Interactive 3D Web", "Developer Tooling", "Game-Engine UI"],
+  availability: "Open to Software Engineering and AI/ML internships",
+  interests: ["Software Engineering", "Machine Learning", "Applied AI", "Full-Stack Systems"],
   resumeUrl: "/resume.pdf",
   email: "",
   socials: {

@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --experimental-strip-types --test src/lib/roles.test.ts",
     "model:inspect": "gltf-transform inspect public/models/world.glb",
     "model:optimize": "gltf-transform optimize public/models/world.glb public/models/world.optimized.glb --texture-compress webp"
   },

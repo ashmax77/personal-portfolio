@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -19,7 +22,10 @@ import {
   projects,
   skillCategories,
 } from "@/content";
-import ProjectCard from "@/components/projects/ProjectCard";
+import RoleFilterChips from "@/components/roles/RoleFilterChips";
+import RoleGroupedProjects from "@/components/roles/RoleGroupedProjects";
+import RoleGroupedSkills from "@/components/roles/RoleGroupedSkills";
+import type { RoleFilter } from "@/lib/roles";
 
 type ClassicPortfolioViewProps = {
   /** Omit when WebGL is unavailable so visitors aren't offered a broken 3D toggle. */
@@ -37,6 +43,8 @@ const SECTION_LINKS = [
 ] as const;
 
 export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfolioViewProps) {
+  const [roleFilter, setRoleFilter] = useState<RoleFilter>("all");
+
   return (
     <div className="engine-grid-bg min-h-screen text-slate-100">
       <header className="sticky top-0 z-30 border-b border-sky-400/20 bg-[#060A12]/90 backdrop-blur-md">
@@ -140,11 +148,8 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
             </Link>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
+          <RoleFilterChips value={roleFilter} onChange={setRoleFilter} />
+          <RoleGroupedProjects projects={projects} filter={roleFilter} />
         </section>
 
         {/* Skills */}
@@ -157,27 +162,7 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
             </h2>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {skillCategories.map((category) => (
-              <div key={category.id} className="hud-panel rounded-xl p-5">
-                <h3 className="text-base font-semibold text-slate-100">{category.title}</h3>
-                <p className="mt-1 text-xs text-slate-400">{category.summary}</p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {category.items.map((skill) => (
-                    <li
-                      key={skill.name}
-                      className="rounded-md border border-sky-400/20 bg-slate-950/70 px-2.5 py-1 text-xs text-slate-200"
-                    >
-                      {skill.name}
-                      <span className="ml-1.5 font-mono text-[10px] text-cyan-400/80">
-                        {skill.level}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <RoleGroupedSkills categories={skillCategories} filter={roleFilter} />
         </section>
 
         {/* Education & Experience */}

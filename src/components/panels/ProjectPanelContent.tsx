@@ -1,9 +1,16 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/content/projects";
-import ProjectCard from "@/components/projects/ProjectCard";
+import RoleFilterChips from "@/components/roles/RoleFilterChips";
+import RoleGroupedProjects from "@/components/roles/RoleGroupedProjects";
+import type { RoleFilter } from "@/lib/roles";
 
 export default function ProjectPanelContent() {
+  const [filter, setFilter] = useState<RoleFilter>("all");
+
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
@@ -17,11 +24,8 @@ export default function ProjectPanelContent() {
         </Link>
       </div>
 
-      <div className="space-y-4">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} compact />
-        ))}
-      </div>
+      <RoleFilterChips value={filter} onChange={setFilter} />
+      <RoleGroupedProjects projects={projects} filter={filter} compact />
     </div>
   );
 }

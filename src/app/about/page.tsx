@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/common/PageShell";
 import AboutPanelContent from "@/components/panels/AboutPanelContent";
-import { education, skillCategories } from "@/content";
+import SkillsArchive from "@/components/skills/SkillsArchive";
+import { education } from "@/content";
 
 export const metadata: Metadata = {
   title: "About",
@@ -21,24 +22,7 @@ export default function AboutPage() {
 
         <section className="space-y-4">
           <h2 className="font-mono text-xs tracking-[0.2em] text-cyan-400">TECHNICAL STACK</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {skillCategories.map((category) => (
-              <div key={category.id} className="hud-panel rounded-xl p-5">
-                <h3 className="font-semibold text-slate-100">{category.title}</h3>
-                <p className="mt-1 text-xs text-slate-400">{category.summary}</p>
-                <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {category.items.map((skill) => (
-                    <li
-                      key={skill.name}
-                      className="rounded border border-sky-400/20 bg-slate-950/70 px-2 py-0.5 text-xs text-slate-200"
-                    >
-                      {skill.name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <SkillsArchive />
         </section>
 
         <section className="space-y-4">

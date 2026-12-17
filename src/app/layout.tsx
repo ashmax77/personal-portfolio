@@ -23,20 +23,20 @@ export const metadata: Metadata = {
     template: "%s | Ashen's World",
   },
   description:
-    "Interactive 3D developer portfolio for Ashen Imalsha — explore projects, technical stack, education, achievements, and experience inside a lightweight web-based world.",
+    "Interactive 3D portfolio for Ashen Imalsha — software engineering, machine learning, and AI engineering projects, skills, education, and experience inside a lightweight web-based world.",
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: "Ashen's World",
     title: "Ashen's World | Game-Engine Inspired Portfolio",
     description:
-      "Explore full-stack projects, engineering case studies, and technical stack inside an interactive 3D campus or Classic View.",
+      "Explore software engineering, machine learning, and AI engineering projects, case studies, and technical stack inside an interactive 3D campus or Classic View.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Ashen's World | Game-Engine Inspired Portfolio",
     description:
-      "Interactive 3D developer portfolio for Ashen Imalsha with standalone engineering case studies.",
+      "Software engineering, machine learning, and AI engineering portfolio for Ashen Imalsha with standalone case studies.",
   },
 };
 

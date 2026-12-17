@@ -17,16 +17,16 @@ export const experience: ExperienceItem[] = [
   },
   {
     id: "independent-builder",
-    role: "Independent Full-Stack & 3D Web Developer",
+    role: "Independent Software, ML, and AI Engineer",
     organization: "Personal Engineering Portfolio & Prototypes",
     period: "2024 — Present",
     type: "academic",
     summary:
-      "Designing and shipping end-to-end web applications, AI study tools, and performance-budgeted 3D web experiences.",
+      "Designing and shipping software systems, machine learning models, applied AI assistants, and performance-budgeted 3D web experiences.",
     highlights: [
       "Built Ashen's World using demand-rendered React Three Fiber paired with accessible Next.js App Router pages",
-      "Built full-stack and AI portfolio projects including Aureli, ShieldBot, and a WhatsApp ordering assistant",
+      "Built portfolio projects including Aureli, ShieldBot, Student Performance ML, and a WhatsApp ordering assistant",
     ],
-    technologies: ["Next.js", "TypeScript", "Three.js", "Tailwind CSS"],
+    technologies: ["Next.js", "TypeScript", "Python", "PyTorch", "Three.js"],
   },
 ];

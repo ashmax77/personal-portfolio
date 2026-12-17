@@ -18,6 +18,8 @@ export type ActiveSection =
 
 export type ViewMode = "world" | "classic";
 
+export type SpecialistRole = "software" | "ml" | "ai";
+
 export interface WorldDestination {
   id: LocationId;
   section: Exclude<ActiveSection, null>;
@@ -62,6 +64,7 @@ export interface Project {
   problem?: string;
   category: string;
   role: string;
+  roles: SpecialistRole[];
   team?: string;
   period: string;
   status: "completed" | "in-progress" | "prototype";
@@ -91,6 +94,7 @@ export interface SkillCategory {
   id: string;
   title: string;
   summary: string;
+  roles: SpecialistRole[];
   items: SkillItem[];
 }
 

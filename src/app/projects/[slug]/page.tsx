@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CodeXml, ExternalLink, Layers, Wrench } from "lucide-react";
 import PageShell from "@/components/common/PageShell";
 import ProjectStatusBadge from "@/components/projects/ProjectStatusBadge";
+import RoleTags from "@/components/roles/RoleTags";
 import { getProjectBySlug, projects } from "@/content/projects";
 
 export function generateStaticParams() {
@@ -78,6 +79,8 @@ async function CaseStudyContent({
             </span>
             <ProjectStatusBadge status={project.status} />
           </div>
+
+          <RoleTags roles={project.roles} />
 
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">

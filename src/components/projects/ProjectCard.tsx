@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, CodeXml, ExternalLink } from "lucide-react";
+import RoleTags from "@/components/roles/RoleTags";
 import type { Project } from "@/types/portfolio";
 import ProjectStatusBadge from "./ProjectStatusBadge";
 
@@ -17,6 +18,10 @@ export default function ProjectCard({ project, compact = false }: ProjectCardPro
             {project.category.toUpperCase()} · {project.period}
           </span>
           <ProjectStatusBadge status={project.status} />
+        </div>
+
+        <div className="mb-3">
+          <RoleTags roles={project.roles} />
         </div>
 
         <h3 className="text-lg font-semibold text-slate-50 group-hover:text-cyan-200">
