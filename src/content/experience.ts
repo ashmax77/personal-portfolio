@@ -25,7 +25,7 @@ export const experience: ExperienceItem[] = [
       "Designing and shipping end-to-end web applications, AI study tools, and performance-budgeted 3D web experiences.",
     highlights: [
       "Built Ashen's World using demand-rendered React Three Fiber paired with accessible Next.js App Router pages",
-      "Developed Vyroflix and CognifyAI prototypes with clean TypeScript architectures",
+      "Built full-stack and AI portfolio projects including Aureli, ShieldBot, and a WhatsApp ordering assistant",
     ],
     technologies: ["Next.js", "TypeScript", "Three.js", "Tailwind CSS"],
   },

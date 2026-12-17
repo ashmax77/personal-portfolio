@@ -60,107 +60,158 @@ export const projects: Project[] = [
       "Add IoT fill-level sensor ingestion for smart bin telemetry",
     ],
     thumbnail: "/images/projects/garbo.webp",
-    github: "https://github.com/ashmax77",
+    github: "https://github.com/CodeMIndsUoM/Garbo_web_dashboard",
     featured: true,
   },
   {
-    slug: "vyroflix",
-    title: "Vyroflix",
-    tagline: "High-Responsiveness Media Discovery & Streaming Interface",
+    slug: "aureli",
+    title: "Aureli",
+    tagline: "Personal Finance Platform",
     description:
-      "A modern video and media discovery web application focused on fast catalog browsing, clean metadata presentation, watchlist persistence, and responsive playback ergonomics.",
-    problem:
-      "Many media catalog prototypes feel sluggish due to unoptimized image grids, blocking API fetches, and cluttered detail views that bury key metadata.",
-    category: "Frontend & Web Platform",
-    role: "Lead Developer",
-    team: "Solo / Independent Build",
-    period: "2025",
-    status: "completed",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "REST APIs", "Responsive UI"],
-    contributions: [
-      "Architected the entire Next.js App Router frontend, reusable media cards, and detail view layouts",
-      "Implemented debounced search, genre filtering, and client-side watchlist state",
-      "Optimized image loading and skeleton states to minimize layout shift on mobile and desktop",
-    ],
-    architectureSummary:
-      "Server-rendered catalog routes paired with lightweight client islands for search, filtering, and interactive watchlist management.",
-    techDecisions: [
-      "Used Next.js Server Components for initial catalog hydration to keep client JavaScript bundles small",
-      "Adopted Tailwind CSS utility tokens for consistent card density across mobile, tablet, and widescreen viewports",
-    ],
-    implementationHighlights: [
-      "Category carousels with keyboard-accessible navigation and instant search filtering",
-      "Persistent local watchlist and detail pages with cast, synopsis, and trailer links",
-    ],
-    challenges: [
-      {
-        challenge: "Maintaining smooth scroll performance across dense poster grids on mid-range mobile devices.",
-        solution:
-          "Applied responsive image sizing, lazy loading below the fold, and CSS aspect-ratio containers to eliminate reflows.",
-      },
-    ],
-    results: [
-      "Delivered a complete, responsive media browsing experience with zero layout-shift regressions",
-      "Verified clean keyboard navigation and mobile viewport usability",
-    ],
-    lessonsLearned: [
-      "Perceived performance depends heavily on predictable skeleton states and image aspect ratios",
-    ],
-    futureImprovements: [
-      "Add personalized recommendation rows backed by user watch history",
-    ],
-    thumbnail: "/images/projects/vyroflix.webp",
-    github: "https://github.com/ashmax77",
-    featured: true,
-  },
-  {
-    slug: "cognifyai",
-    title: "CognifyAI",
-    tagline: "AI-Assisted Study & Knowledge Synthesis Workspace",
-    description:
-      "An intelligent study companion prototype that helps students organize notes, summarize technical readings, and generate targeted self-assessment quizzes.",
-    problem:
-      "Students reviewing dense lecture notes and documentation often struggle to turn passive reading into active recall without spending hours formatting flashcards.",
-    category: "AI & Web Application",
+      "A Flutter personal finance app backed by Spring Boot REST APIs and PostgreSQL, covering transactions, budgets, scheduled payments, and debt tracking with automated reminders.",
+    category: "Full-Stack & Mobile",
     role: "Full-Stack Developer",
-    team: "Solo Prototype",
-    period: "2025",
-    status: "prototype",
-    technologies: ["TypeScript", "React", "Next.js", "LLM APIs", "Tailwind CSS"],
+    period: "2026",
+    status: "completed",
+    technologies: ["Flutter", "Spring Boot", "PostgreSQL", "Supabase", "Firebase"],
     contributions: [
-      "Built the note ingestion UI, structured prompt pipeline, and interactive quiz review mode",
-      "Designed JSON-schema-validated response parsing so generated study cards render reliably",
-      "Implemented rate-limiting and error fallback states for resilient API calls",
+      "Built the Flutter client and Spring Boot APIs for four core finance workflows",
+      "Added scheduled payment reminders and budget alerts with Firebase Cloud Messaging",
     ],
-    architectureSummary:
-      "A Next.js client workspace communicating with a server-side API route that structures study material into validated summary and quiz JSON payloads.",
-    techDecisions: [
-      "Kept LLM API keys strictly server-side inside Next.js Route Handlers",
-      "Enforced structured JSON output schemas rather than raw markdown blobs so flashcards and quizzes stay interactive",
-    ],
-    implementationHighlights: [
-      "Structured note-to-quiz pipeline with instant score feedback",
-      "Clean distraction-free reading and recall interface",
-    ],
-    challenges: [
-      {
-        challenge: "Handling inconsistent LLM output formatting when generating multi-choice questions.",
-        solution:
-          "Added strict schema validation with graceful retry/fallback parsing on the server route.",
-      },
-    ],
-    results: [
-      "Working end-to-end prototype capable of converting lecture summaries into interactive quizzes",
-    ],
-    lessonsLearned: [
-      "Structured output contracts turn generative AI from a chat box into a dependable UI feature",
-    ],
-    futureImprovements: [
-      "Add spaced-repetition scheduling and PDF/Markdown document upload",
-    ],
-    thumbnail: "/images/projects/cognifyai.webp",
-    github: "https://github.com/ashmax77",
+    thumbnail: "/images/projects/aureli.webp",
+    github: "https://github.com/ashmax77/Aureli",
     featured: true,
+  },
+  {
+    slug: "whatsapp-ordering",
+    title: "Multi-Agent WhatsApp Ordering System",
+    tagline: "Multilingual WhatsApp ordering with deterministic checkout",
+    description:
+      "A WhatsApp ordering assistant that connects a Node.js gateway to a Python FastAPI backend for menu lookup, cart management, multilingual text and voice orders, and order confirmation.",
+    category: "AI & Backend",
+    role: "AI / Backend Developer",
+    period: "2026",
+    status: "in-progress",
+    technologies: ["Python", "FastAPI", "Node.js", "Redis", "Docker", "Prometheus"],
+    contributions: [
+      "Connected WhatsApp messaging to backend ordering, cart, and confirmation flows",
+      "Supported multilingual text and voice ordering with documented conversation and load tests",
+    ],
+    thumbnail: "/images/projects/whatsapp-ordering.webp",
+    github: "https://github.com/ashmax77/whatsapp-agent-ochestrate",
+    featured: true,
+  },
+  {
+    slug: "dengue-early-warning",
+    title: "Dengue Early Warning system",
+    tagline: "Public health intelligence for dengue risk in Sri Lanka",
+    description:
+      "A public-health platform for district-level dengue forecasts, habitat risk assessment, and multilingual guidance, with tools for case forecasts and potential mosquito breeding-site detection.",
+    category: "AI & Public Health",
+    role: "ML / Full-Stack Contributor",
+    period: "2026",
+    status: "in-progress",
+    technologies: ["Python", "FastAPI", "Next.js", "PyTorch", "PostgreSQL", "LangGraph"],
+    contributions: [
+      "Worked on dengue forecasting and a multilingual assistant grounded in official health guidance",
+      "Targeted tools for case forecasts, geospatial risk views, and habitat detection",
+    ],
+    thumbnail: "/images/projects/dengue-early-warning.webp",
+    github: "https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka",
+    featured: true,
+  },
+  {
+    slug: "shieldbot",
+    title: "ShieldBot",
+    tagline: "Production-oriented insurance RAG pipeline",
+    description:
+      "An insurance RAG assistant with metadata-aware chunking, hybrid BM25 and vector retrieval, MiniLM reranking, cited answers, and deterministic premium calculations.",
+    category: "AI & RAG",
+    role: "AI Engineer",
+    period: "2026",
+    status: "completed",
+    technologies: ["Python", "OpenAI API", "Chroma", "BM25", "Sentence Transformers", "Gradio"],
+    contributions: [
+      "Built hybrid retrieval, reranking, audience filtering, and cited answers over insurance documents",
+      "Evaluated retrieval quality and guardrail behavior on a fixed question set",
+    ],
+    thumbnail: "/images/projects/shieldbot.webp",
+    github: "https://github.com/ashmax77/ShieldBot",
+    featured: true,
+  },
+  {
+    slug: "student-performance-ml",
+    title: "Student Performance ML",
+    tagline: "Risk classification for academic performance",
+    description:
+      "A leakage-safe binary classification pipeline that uses EDA, preprocessing, and feature engineering to compare models for identifying at-risk students.",
+    category: "Machine Learning",
+    role: "ML Engineer",
+    period: "2026",
+    status: "in-progress",
+    technologies: ["Python", "scikit-learn", "Pandas", "NumPy", "FastAPI"],
+    contributions: [
+      "Built a leakage-safe classification pipeline with EDA, preprocessing, and feature engineering",
+      "Compared Logistic Regression and Random Forest on an at-risk prediction task",
+    ],
+    thumbnail: "/images/projects/student-performance-ml.webp",
+    github: "https://github.com/ashmax77/student-performance-ml",
+    featured: true,
+  },
+  {
+    slug: "agrovision",
+    title: "AgroVision",
+    tagline: "Plant disease classification",
+    description:
+      "A computer-vision project that trains and compares CNN and pretrained vision models for plant disease classification, with attention to controlled-to-field generalization.",
+    category: "Machine Learning",
+    role: "ML Engineer",
+    period: "2026",
+    status: "in-progress",
+    technologies: ["Python", "PyTorch", "TorchVision", "OpenCV", "Grad-CAM"],
+    contributions: [
+      "Training and comparing custom CNN and pretrained vision models with augmentation and regularization",
+      "Evaluating macro F1, per-class recall, and controlled-to-field generalization",
+    ],
+    thumbnail: "/images/projects/agrovision.webp",
+    github: "https://github.com/ashmax77/AgroVision",
+    featured: true,
+  },
+  {
+    slug: "movewell",
+    title: "MoveWell",
+    tagline: "Clinical booking platform",
+    description:
+      "A Next.js booking platform for patient appointments and real-time practitioner schedule management, using Firebase for auth, data, and serverless booking workflows.",
+    category: "Full-Stack Web",
+    role: "Full-Stack Developer",
+    period: "2026",
+    status: "in-progress",
+    technologies: ["Next.js", "React", "Tailwind CSS", "Firebase Auth", "Firestore", "Cloud Functions"],
+    contributions: [
+      "Developing appointment booking and practitioner schedule management in Next.js",
+      "Integrating Firebase Auth, Firestore, Cloud Functions, and Hosting for serverless booking",
+    ],
+    thumbnail: "/images/projects/movewell.webp",
+    featured: true,
+  },
+  {
+    slug: "tradeflow",
+    title: "TradeFlow",
+    tagline: "Inventory and procurement SaaS",
+    description:
+      "A planned multi-tenant inventory and procurement SaaS with React interfaces, REST APIs, role-based access, and transactional stock reservations.",
+    category: "Full-Stack Web",
+    role: "Full-Stack Developer",
+    period: "2026",
+    status: "prototype",
+    technologies: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Docker"],
+    contributions: [
+      "Designing multi-tenant inventory, procurement workflows, and role-based access",
+      "Planning secure REST APIs, stock reservations, and automated workflow tests",
+    ],
+    thumbnail: "/images/projects/tradeflow.webp",
+    featured: false,
   },
 ];
 
