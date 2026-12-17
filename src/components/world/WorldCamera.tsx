@@ -1,81 +1,38 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef, type RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
-import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { OVERVIEW_CAMERA, getDestination } from "@/lib/destinations";
-import type { LocationId } from "@/types/portfolio";
+import type { WalkPoint } from "@/lib/walk";
 
 type WorldCameraProps = {
-  selectedId: LocationId | null;
-  resetTrigger: number;
+  player: RefObject<(WalkPoint & { yaw: number }) | null>;
+  panelOpen: boolean;
 };
 
-export default function WorldCamera({ selectedId, resetTrigger }: WorldCameraProps) {
-  const controlsRef = useRef<OrbitControlsImpl | null>(null);
-  const { camera, invalidate } = useThree();
-
-  const desiredPosition = useRef(new THREE.Vector3(...OVERVIEW_CAMERA.position));
-  const desiredTarget = useRef(new THREE.Vector3(...OVERVIEW_CAMERA.target));
-  const animating = useRef(false);
-
-  useEffect(() => {
-    if (selectedId) {
-      const dest = getDestination(selectedId);
-      if (dest) {
-        desiredPosition.current.set(...dest.cameraPosition);
-        desiredTarget.current.set(...dest.cameraTarget);
-        animating.current = true;
-        invalidate();
-      }
-    } else {
-      desiredPosition.current.set(...OVERVIEW_CAMERA.position);
-      desiredTarget.current.set(...OVERVIEW_CAMERA.target);
-      animating.current = true;
-      invalidate();
-    }
-  }, [selectedId, resetTrigger, invalidate]);
+export default function WorldCamera({ player, panelOpen }: WorldCameraProps) {
+  const { camera } = useThree();
+  const desiredPosition = useRef(new THREE.Vector3());
+  const desiredTarget = useRef(new THREE.Vector3());
 
   useFrame((_, delta) => {
-    if (!animating.current || !controlsRef.current) return;
+    const current = player.current;
+    if (!current) return;
 
-    const step = 1 - Math.exp(-5 * Math.min(delta, 0.05));
+    const back = panelOpen ? 11.5 : 13.2;
+    const height = panelOpen ? 8.4 : 9.6;
+    const side = panelOpen ? -3.2 : 0;
+    const yaw = current.yaw;
+    const offsetX = -Math.sin(yaw) * back + Math.cos(yaw) * side;
+    const offsetZ = Math.cos(yaw) * back - Math.sin(yaw) * side;
+
+    desiredPosition.current.set(current.x + offsetX, height, current.z + offsetZ);
+    desiredTarget.current.set(current.x, 1.15, current.z);
+
+    const step = 1 - Math.exp(-4.2 * Math.min(delta, 0.05));
     camera.position.lerp(desiredPosition.current, step);
-    controlsRef.current.target.lerp(desiredTarget.current, step);
-    controlsRef.current.update();
-
-    const posDist = camera.position.distanceTo(desiredPosition.current);
-    const tgtDist = controlsRef.current.target.distanceTo(desiredTarget.current);
-
-    if (posDist < 0.04 && tgtDist < 0.04) {
-      camera.position.copy(desiredPosition.current);
-      controlsRef.current.target.copy(desiredTarget.current);
-      controlsRef.current.update();
-      animating.current = false;
-    } else {
-      invalidate();
-    }
+    camera.lookAt(desiredTarget.current);
   });
 
-  return (
-    <OrbitControls
-      ref={controlsRef}
-      makeDefault
-      target={OVERVIEW_CAMERA.target}
-      enablePan
-      panSpeed={0.7}
-      enableDamping
-      dampingFactor={0.08}
-      minDistance={7}
-      maxDistance={36}
-      minPolarAngle={Math.PI / 7}
-      maxPolarAngle={Math.PI / 2.45}
-      onStart={() => {
-        // Yield immediately if the user grabs the camera mid-transition.
-        animating.current = false;
-      }}
-    />
-  );
+  return null;
 }

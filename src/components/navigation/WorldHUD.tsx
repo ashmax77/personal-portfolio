@@ -250,12 +250,12 @@ export default function WorldHUD({
             className="hud-panel inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-slate-200 transition-colors hover:border-cyan-300/60 hover:text-cyan-100 focus-visible:outline focus-visible:outline-cyan-400"
           >
             <RotateCcw className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
-            <span className="hidden sm:inline">Reset Camera</span>
+            <span className="hidden sm:inline">Return to spawn</span>
           </button>
 
           <p className="hud-panel hidden items-center gap-2 rounded-lg px-3 py-2 font-mono text-[11px] text-slate-400 lg:flex">
             <MousePointerClick className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
-            Drag to orbit · Scroll to zoom · Keys 1–6
+            WASD or arrows to walk · Approach a building to open it
           </p>
         </div>
       </div>

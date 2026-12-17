@@ -1,23 +1,43 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { AdaptiveDpr, AdaptiveEvents, ContactShadows, Environment, Lightformer } from "@react-three/drei";
 import { useReducedMotion } from "motion/react";
 import * as THREE from "three";
-import { OVERVIEW_CAMERA, destinations } from "@/lib/destinations";
+import { destinations } from "@/lib/destinations";
+import {
+  BUILDING_RADIUS,
+  ENTER_RADIUS,
+  SPAWN,
+  approachPoint,
+  nearestBuilding,
+  stepToward,
+  stepWalk,
+  type WalkInput,
+  type WalkObstacle,
+  type WalkPoint,
+} from "@/lib/walk";
 import type { LocationId } from "@/types/portfolio";
 import WorldAtmosphere, { type TimeOfDay } from "./WorldAtmosphere";
 import WorldCamera from "./WorldCamera";
 import WorldErrorBoundary from "./WorldErrorBoundary";
 import WorldLocations from "./WorldLocations";
 import WorldModel, { MODEL_URL } from "./WorldModel";
+import WalkableMan from "./WalkableMan";
+
+export type PlayerPose = WalkPoint & { yaw: number; moving: boolean };
 
 type WorldCanvasProps = {
   selectedId: LocationId | null;
   resetTrigger: number;
   timeOfDay: TimeOfDay;
   ecoMode: boolean;
+  panelOpen: boolean;
+  inputRef: RefObject<WalkInput>;
+  targetRef: RefObject<LocationId | null>;
+  playerRef: RefObject<PlayerPose>;
+  onNearby: (id: LocationId | null) => void;
   onSelect: (id: LocationId) => void;
   onReady: () => void;
 };
@@ -47,29 +67,41 @@ function Island() {
   return (
     <group>
       {/* Coastal stone/sand shoreline ring */}
-      <mesh position={[0, -0.45, 0]}>
-        <cylinderGeometry args={[16.8, 17.2, 0.45, 16]} />
-        <meshStandardMaterial color="#94A3B8" roughness={0.9} flatShading />
+      <mesh position={[0, -0.45, 0]} receiveShadow>
+        <cylinderGeometry args={[16.8, 17.2, 0.45, 28]} />
+        <meshStandardMaterial color="#6B7280" roughness={0.92} flatShading />
       </mesh>
       {/* Main grass plateau */}
-      <mesh position={[0, -0.18, 0]}>
-        <cylinderGeometry args={[16.0, 16.3, 0.42, 16]} />
-        <meshStandardMaterial color="#2E6F40" roughness={0.88} flatShading />
+      <mesh position={[0, -0.18, 0]} receiveShadow>
+        <cylinderGeometry args={[16.0, 16.3, 0.42, 28]} />
+        <meshStandardMaterial color="#1F4D38" roughness={0.9} flatShading />
       </mesh>
       {/* Inner terraced lawn */}
-      <mesh position={[0, 0.01, 0]}>
-        <cylinderGeometry args={[11.2, 11.6, 0.08, 16]} />
-        <meshStandardMaterial color="#37804C" roughness={0.85} flatShading />
+      <mesh position={[0, 0.01, 0]} receiveShadow>
+        <cylinderGeometry args={[11.2, 11.6, 0.08, 28]} />
+        <meshStandardMaterial color="#276344" roughness={0.86} flatShading />
       </mesh>
       {/* Rock underside */}
-      <mesh position={[0, -2.1, 0]}>
-        <cylinderGeometry args={[16.5, 9.5, 3.1, 16]} />
-        <meshStandardMaterial color="#3F352E" roughness={0.95} flatShading />
+      <mesh position={[0, -2.1, 0]} castShadow>
+        <cylinderGeometry args={[16.5, 9.5, 3.1, 20]} />
+        <meshStandardMaterial color="#2A241F" roughness={0.95} flatShading />
       </mesh>
+      {/* Shore cuts so the island reads less like a disc */}
+      {[
+        [12.4, 6.2, 2.4],
+        [-13.1, -3.4, 2.8],
+        [4.8, -13.6, 2.2],
+        [-6.2, 12.8, 2.5],
+      ].map(([x, z, scale]) => (
+        <mesh key={`${x},${z}`} position={[x, -0.55, z]} scale={[scale, 0.7, scale * 0.72]} castShadow>
+          <dodecahedronGeometry args={[1, 0]} />
+          <meshStandardMaterial color="#4B5563" roughness={0.9} flatShading />
+        </mesh>
+      ))}
       {/* Central plaza disc */}
-      <mesh position={[0, 0.055, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[3.4, 24]} />
-        <meshStandardMaterial color="#334155" metalness={0.3} roughness={0.6} />
+      <mesh position={[0, 0.055, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <circleGeometry args={[3.4, 32]} />
+        <meshStandardMaterial color="#1E293B" metalness={0.35} roughness={0.55} />
       </mesh>
 
       {/* Walkways radiating from Developer HQ */}
@@ -94,24 +126,24 @@ function Island() {
   );
 }
 
-function Tree({ position }: { position: [number, number, number] }) {
+function Tree({ position, scale = 1 }: { position: [number, number, number]; scale?: number }) {
   return (
-    <group position={position}>
-      <mesh position={[0, 0.38, 0]}>
+    <group position={position} scale={scale}>
+      <mesh position={[0, 0.38, 0]} castShadow>
         <cylinderGeometry args={[0.1, 0.16, 0.76, 6]} />
         <meshStandardMaterial color="#5C4033" roughness={0.9} flatShading />
       </mesh>
-      <mesh position={[0, 1.0, 0]}>
+      <mesh position={[0, 1.0, 0]} castShadow>
         <coneGeometry args={[0.72, 1.0, 7]} />
-        <meshStandardMaterial color="#1E5631" roughness={0.82} flatShading />
+        <meshStandardMaterial color="#163E28" roughness={0.82} flatShading />
       </mesh>
-      <mesh position={[0, 1.48, 0]}>
+      <mesh position={[0, 1.48, 0]} castShadow>
         <coneGeometry args={[0.56, 0.9, 7]} />
-        <meshStandardMaterial color="#2A7243" roughness={0.82} flatShading />
+        <meshStandardMaterial color="#1E5634" roughness={0.82} flatShading />
       </mesh>
-      <mesh position={[0, 1.9, 0]}>
+      <mesh position={[0, 1.9, 0]} castShadow>
         <coneGeometry args={[0.38, 0.75, 7]} />
-        <meshStandardMaterial color="#388E54" roughness={0.8} flatShading />
+        <meshStandardMaterial color="#2A6B40" roughness={0.8} flatShading />
       </mesh>
     </group>
   );
@@ -144,8 +176,8 @@ function ProceduralCampus({
   return (
     <>
       <Island />
-      {TREES.map((position) => (
-        <Tree key={position.join(",")} position={position} />
+      {TREES.map((position, index) => (
+        <Tree key={position.join(",")} position={position} scale={0.82 + (index % 4) * 0.12} />
       ))}
       {ROCKS.map((position) => (
         <Rock key={position.join(",")} position={position} />
@@ -155,21 +187,114 @@ function ProceduralCampus({
   );
 }
 
+const OBSTACLES: WalkObstacle[] = destinations.map((destination) => ({
+  id: destination.id,
+  x: destination.coordinates[0],
+  z: destination.coordinates[2],
+  radius: BUILDING_RADIUS,
+}));
+
+function Walker({
+  resetTrigger,
+  animate,
+  inputRef,
+  targetRef,
+  playerRef,
+  onNearby,
+}: {
+  resetTrigger: number;
+  animate: boolean;
+  inputRef: RefObject<WalkInput>;
+  targetRef: RefObject<LocationId | null>;
+  playerRef: RefObject<PlayerPose>;
+  onNearby: (id: LocationId | null) => void;
+}) {
+  const groupRef = useRef<THREE.Group>(null);
+  const nearbyRef = useRef<LocationId | null>(null);
+  const resetRef = useRef(resetTrigger);
+  const [moving, setMoving] = useState(false);
+
+  useFrame((_, delta) => {
+    const player = playerRef.current;
+    if (!player) return;
+
+    if (resetTrigger !== resetRef.current) {
+      resetRef.current = resetTrigger;
+      player.x = SPAWN.x;
+      player.z = SPAWN.z;
+      player.yaw = 0;
+      player.moving = false;
+      targetRef.current = null;
+    }
+
+    const dt = Math.min(delta, 0.05);
+    const targetId = targetRef.current;
+    if (targetId) {
+      const destination = destinations.find((item) => item.id === targetId);
+      if (destination) {
+        const target = approachPoint(
+          { x: destination.coordinates[0], z: destination.coordinates[2] },
+          player
+        );
+        const stepped = stepToward(player, target, dt, OBSTACLES);
+        player.x = stepped.x;
+        player.z = stepped.z;
+        player.yaw = stepped.yaw;
+        player.moving = stepped.moving;
+        if (stepped.arrived) targetRef.current = null;
+      }
+    } else {
+      const input = inputRef.current ?? { x: 0, z: 0 };
+      const stepped = stepWalk(player, input, player.yaw, dt, OBSTACLES);
+      player.x = stepped.x;
+      player.z = stepped.z;
+      player.yaw = stepped.moving ? stepped.yaw : player.yaw;
+      player.moving = stepped.moving;
+    }
+
+    if (groupRef.current) {
+      groupRef.current.position.set(player.x, 0, player.z);
+      groupRef.current.rotation.y = player.yaw;
+    }
+    if (moving !== player.moving) setMoving(player.moving);
+
+    const nearby = nearestBuilding(player, OBSTACLES, ENTER_RADIUS);
+    if (nearby !== nearbyRef.current) {
+      nearbyRef.current = nearby;
+      onNearby(nearby);
+    }
+  });
+
+  return (
+    <group ref={groupRef} position={[SPAWN.x, 0, SPAWN.z]} rotation={[0, 0, 0]}>
+      <group rotation={[0, Math.PI, 0]}>
+        <WalkableMan moving={moving} animate={animate} />
+      </group>
+    </group>
+  );
+}
+
 export default function WorldCanvas({
   selectedId,
   resetTrigger,
   timeOfDay,
   ecoMode,
+  panelOpen,
+  inputRef,
+  targetRef,
+  playerRef,
+  onNearby,
   onSelect,
   onReady,
 }: WorldCanvasProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [hasCustomModel, setHasCustomModel] = useState(false);
   const cleanupContextListeners = useRef<(() => void) | null>(null);
+  const cameraPlayer = useMemo(() => playerRef, [playerRef]);
 
   const shouldAnimate = !prefersReducedMotion && !ecoMode;
   const isNight = timeOfDay === "night";
-  const skyColor = isNight ? "#060A12" : "#0F2942";
+  const skyColor = isNight ? "#060A12" : "#8ECAE6";
 
   useEffect(() => {
     return () => {
@@ -194,9 +319,10 @@ export default function WorldCanvas({
   return (
     <Canvas
       className="touch-none"
-      camera={{ position: OVERVIEW_CAMERA.position, fov: 40, near: 0.1, far: 200 }}
+      shadows
+      camera={{ position: [SPAWN.x, 6.4, SPAWN.z + 8.6], fov: 42, near: 0.1, far: 200 }}
       dpr={[1, 1.5]}
-      frameloop={shouldAnimate ? "always" : "demand"}
+      frameloop="always"
       gl={{
         antialias: true,
         powerPreference: "high-performance",
@@ -224,7 +350,7 @@ export default function WorldCanvas({
       <AdaptiveDpr pixelated />
       <AdaptiveEvents />
       <color attach="background" args={[skyColor]} />
-      <fog attach="fog" args={[skyColor, 34, 82]} />
+      <fog attach="fog" args={[skyColor, isNight ? 28 : 36, isNight ? 78 : 96]} />
 
       <Environment resolution={128}>
         <Lightformer
@@ -249,9 +375,18 @@ export default function WorldCanvas({
         args={[isNight ? "#BAE6FD" : "#E0F2FE", isNight ? "#1E293B" : "#334155", isNight ? 0.55 : 0.85]}
       />
       <directionalLight
+        castShadow
         position={isNight ? [10, 18, 8] : [16, 22, 12]}
-        intensity={isNight ? 1.25 : 1.75}
+        intensity={isNight ? 1.35 : 2.1}
         color={isNight ? "#E0F2FE" : "#FFFBEB"}
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
+        shadow-camera-near={2}
+        shadow-camera-far={50}
+        shadow-camera-left={-22}
+        shadow-camera-right={22}
+        shadow-camera-top={22}
+        shadow-camera-bottom={-22}
       />
 
       <WorldAtmosphere timeOfDay={timeOfDay} animate={shouldAnimate} />
@@ -275,7 +410,15 @@ export default function WorldCanvas({
         <ProceduralCampus selectedId={selectedId} animate={shouldAnimate} onSelect={onSelect} />
       )}
 
-      <WorldCamera selectedId={selectedId} resetTrigger={resetTrigger} />
+      <Walker
+        resetTrigger={resetTrigger}
+        animate={shouldAnimate}
+        inputRef={inputRef}
+        targetRef={targetRef}
+        playerRef={playerRef}
+        onNearby={onNearby}
+      />
+      <WorldCamera player={cameraPlayer} panelOpen={panelOpen} />
     </Canvas>
   );
 }

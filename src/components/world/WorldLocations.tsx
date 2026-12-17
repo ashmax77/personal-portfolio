@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { RoundedBox } from "@react-three/drei";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
-import type * as THREE from "three";
+import * as THREE from "three";
 import type { LocationId, WorldDestination } from "@/types/portfolio";
 import { destinations } from "@/lib/destinations";
 import { LANDMARK_MODELS } from "@/lib/modelManifest";
@@ -33,6 +33,16 @@ function InteractiveLandmark({
 }: InteractiveLandmarkProps) {
   const [hovered, setHovered] = useState(false);
   const active = hovered || selected;
+  const landmarkRef = useRef<THREE.Group>(null);
+
+  useEffect(() => {
+    landmarkRef.current?.traverse((object) => {
+      if ((object as THREE.Mesh).isMesh) {
+        object.castShadow = true;
+        object.receiveShadow = true;
+      }
+    });
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -57,7 +67,7 @@ function InteractiveLandmark({
   };
 
   return (
-    <group position={destination.coordinates}>
+    <group ref={landmarkRef} position={destination.coordinates}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.025, 0]}>
         <ringGeometry args={[2.25, 2.52, 48]} />
         <meshBasicMaterial

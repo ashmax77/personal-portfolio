@@ -7,18 +7,18 @@ export const profile: ProfileData = {
   name: "Ashen Imalsha",
   handle: "ashmax77",
   role: "Software Engineer · ML Engineer · AI Engineer",
-  tagline: "Building software that feels engineered — and explorable.",
+  tagline: "Software that earns its keep.",
   bio: [
-    "I design and build software systems, machine learning models, and applied AI assistants, including full-stack applications, model evaluation, retrieval pipelines, and product interfaces.",
-    "Across team leadership and independent builds, I focus on clear system boundaries, measurable model behavior, and interfaces that remain fast and accessible on every device.",
+    "Third-year IT undergraduate at the University of Moratuwa. I ship full-stack products, backend services, mobile apps, and AI-assisted tools — clean interfaces, documented APIs, and useful systems over demos.",
+    "The work spans Java, Python, Dart, TypeScript, and JavaScript: campus networking, finance apps, explainable machine learning, and assistants that cite their sources and keep calculations deterministic.",
   ],
   location: "Sri Lanka",
   availability: "Open to Software Engineering and AI/ML internships",
   interests: ["Software Engineering", "Machine Learning", "Applied AI", "Full-Stack Systems"],
   resumeUrl: "/resume.pdf",
-  email: "",
+  email: "ashenimalsha7@gmail.com",
   socials: {
     github: "https://github.com/ashmax77",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/ashen-imalsha-46595a266/",
   },
 };

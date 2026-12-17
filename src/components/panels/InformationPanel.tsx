@@ -60,7 +60,7 @@ export default function InformationPanel({
         <>
           <motion.div
             key="panel-backdrop"
-            className="absolute inset-0 z-30 bg-slate-950/40"
+            className="absolute inset-0 z-30 bg-slate-950/20 sm:bg-transparent"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -74,7 +74,7 @@ export default function InformationPanel({
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="hud-panel-strong absolute inset-x-2 bottom-2 top-auto z-40 flex max-h-[80dvh] flex-col rounded-xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-6 sm:max-h-none sm:w-[420px]"
+            className="hud-panel-strong absolute inset-x-2 bottom-[5.25rem] top-auto z-40 flex max-h-[42dvh] flex-col rounded-xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-20 sm:max-h-none sm:w-[380px]"
             transition={{ duration: prefersReducedMotion ? 0.1 : 0.26, ease: "easeOut" }}
             {...slide}
           >

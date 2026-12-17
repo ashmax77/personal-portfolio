@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "motion/react";
 import { Loader2 } from "lucide-react";
@@ -23,6 +23,10 @@ import {
   playSelectChime,
   playTourStep,
 } from "@/lib/sound";
+import WalkControls from "@/components/navigation/WalkControls";
+import type { WalkInput } from "@/lib/walk";
+import { SPAWN } from "@/lib/walk";
+import type { PlayerPose } from "@/components/world/WorldCanvas";
 import type { LocationId } from "@/types/portfolio";
 import type { TimeOfDay } from "@/components/world/WorldAtmosphere";
 
@@ -46,6 +50,11 @@ export default function WorldExperience() {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [tourActive, setTourActive] = useState(false);
   const [tourIndex, setTourIndex] = useState(0);
+  const inputRef = useRef<WalkInput>({ x: 0, z: 0 });
+  const targetRef = useRef<LocationId | null>(null);
+  const playerRef = useRef<PlayerPose>({ x: SPAWN.x, z: SPAWN.z, yaw: 0, moving: false });
+  const keysRef = useRef({ forward: false, back: false, left: false, right: false });
+  const dismissedRef = useRef<LocationId | null>(null);
 
   const selectDestination = useCallback(
     (id: LocationId, isTour = false) => {
@@ -76,11 +85,47 @@ export default function WorldExperience() {
   const handleReady = useCallback(() => setWorldReady(true), []);
   const handleError = useCallback(() => setWorldError(true), []);
 
+  const syncInput = useCallback(() => {
+    const keys = keysRef.current;
+    inputRef.current = {
+      x: Number(keys.right) - Number(keys.left),
+      z: Number(keys.back) - Number(keys.forward),
+    };
+  }, []);
+
+  const handleHold = useCallback(
+    (direction: "forward" | "back" | "left" | "right", pressed: boolean) => {
+      keysRef.current[direction] = pressed;
+      targetRef.current = null;
+      syncInput();
+    },
+    [syncInput]
+  );
+
+  const handleNearby = useCallback(
+    (id: LocationId | null) => {
+      if (!id) {
+        dismissedRef.current = null;
+        return;
+      }
+      if (dismissedRef.current === id) return;
+      selectDestination(id);
+    },
+    [selectDestination]
+  );
+
+  const handleWalkTo = useCallback((id: LocationId) => {
+    dismissedRef.current = null;
+    targetRef.current = id;
+    setTourActive(false);
+  }, []);
+
   const handleClosePanel = useCallback(() => {
+    dismissedRef.current = selectedId;
     setSelectedId(null);
     setTourActive(false);
     playPanelClose(soundEnabled);
-  }, [soundEnabled]);
+  }, [selectedId, soundEnabled]);
 
   const handleEnter = useCallback(() => setView("world"), []);
   const handleClassic = useCallback(() => setView("classic"), []);
@@ -100,19 +145,18 @@ export default function WorldExperience() {
   const handleStartTour = useCallback(() => {
     setTourActive(true);
     setTourIndex(0);
-    selectDestination(destinations[0].id, true);
-  }, [selectDestination]);
+    dismissedRef.current = null;
+    targetRef.current = destinations[0].id;
+  }, []);
 
-  const handleTourStep = useCallback(
-    (direction: -1 | 1) => {
-      setTourIndex((prev) => {
-        const next = (prev + direction + destinations.length) % destinations.length;
-        selectDestination(destinations[next].id, true);
-        return next;
-      });
-    },
-    [selectDestination]
-  );
+  const handleTourStep = useCallback((direction: -1 | 1) => {
+    setTourIndex((prev) => {
+      const next = (prev + direction + destinations.length) % destinations.length;
+      dismissedRef.current = null;
+      targetRef.current = destinations[next].id;
+      return next;
+    });
+  }, []);
 
   const handleExitTour = useCallback(() => {
     setTourActive(false);
@@ -121,9 +165,33 @@ export default function WorldExperience() {
   const handleResetCamera = useCallback(() => {
     setSelectedId(null);
     setTourActive(false);
+    dismissedRef.current = null;
+    targetRef.current = null;
     setResetTrigger((n) => n + 1);
     playPanelClose(soundEnabled);
   }, [soundEnabled]);
+
+  useEffect(() => {
+    const setKey = (event: KeyboardEvent, pressed: boolean) => {
+      const key = event.key.toLowerCase();
+      if (key === "w" || key === "arrowup") keysRef.current.forward = pressed;
+      else if (key === "s" || key === "arrowdown") keysRef.current.back = pressed;
+      else if (key === "a" || key === "arrowleft") keysRef.current.left = pressed;
+      else if (key === "d" || key === "arrowright") keysRef.current.right = pressed;
+      else return;
+      event.preventDefault();
+      targetRef.current = null;
+      syncInput();
+    };
+    const down = (event: KeyboardEvent) => setKey(event, true);
+    const up = (event: KeyboardEvent) => setKey(event, false);
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    return () => {
+      window.removeEventListener("keydown", down);
+      window.removeEventListener("keyup", up);
+    };
+  }, [syncInput]);
 
   const canRenderWorld = webglSupported === true && !worldError;
   const showBoot = view === "boot" || (view === "world" && worldError);
@@ -139,6 +207,11 @@ export default function WorldExperience() {
               resetTrigger={resetTrigger}
               timeOfDay={timeOfDay}
               ecoMode={ecoMode}
+              panelOpen={selectedId !== null}
+              inputRef={inputRef}
+              targetRef={targetRef}
+              playerRef={playerRef}
+              onNearby={handleNearby}
               onSelect={(id) => {
                 setTourActive(false);
                 selectDestination(id);
@@ -165,13 +238,14 @@ export default function WorldExperience() {
             onStartTour={handleStartTour}
             onTourStep={handleTourStep}
             onExitTour={handleExitTour}
-            onSelect={(id) => {
-              setTourActive(false);
-              selectDestination(id);
-            }}
+            onSelect={handleWalkTo}
             onResetCamera={handleResetCamera}
             onClassicView={handleClassic}
           />
+
+          <div className="absolute bottom-36 right-3 z-20 sm:bottom-28 sm:right-5">
+            <WalkControls onHold={handleHold} />
+          </div>
 
           {!worldReady && (
             <div className="absolute inset-0 z-10 flex items-center justify-center">

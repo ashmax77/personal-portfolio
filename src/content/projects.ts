@@ -69,7 +69,7 @@ export const projects: Project[] = [
     title: "Aureli",
     tagline: "Personal Finance Platform",
     description:
-      "A Flutter personal finance app backed by Spring Boot REST APIs and PostgreSQL, covering transactions, budgets, scheduled payments, and debt tracking with automated reminders.",
+      "A Flutter personal finance app with a Spring Boot REST API. It tracks transactions, savings reserves, category budgets, scheduled bills, and debts, with offline sync.",
     category: "Full-Stack & Mobile",
     role: "Full-Stack Developer",
     roles: ["software"],
@@ -89,7 +89,7 @@ export const projects: Project[] = [
     title: "Multi-Agent WhatsApp Ordering System",
     tagline: "Multilingual WhatsApp ordering with deterministic checkout",
     description:
-      "A WhatsApp ordering assistant that connects a Node.js gateway to a Python FastAPI backend for menu lookup, cart management, multilingual text and voice orders, and order confirmation.",
+      "A WhatsApp AI ordering assistant for multi-branch restaurants, with multimodal voice and text ordering, hybrid retrieval, and deterministic price guardrails.",
     category: "AI & Backend",
     role: "AI / Backend Developer",
     roles: ["ai"],
@@ -129,7 +129,7 @@ export const projects: Project[] = [
     title: "ShieldBot",
     tagline: "Production-oriented insurance RAG pipeline",
     description:
-      "An insurance RAG assistant with metadata-aware chunking, hybrid BM25 and vector retrieval, MiniLM reranking, cited answers, and deterministic premium calculations.",
+      "A RAG assistant for Ceylon Shield Insurance with hybrid retrieval, reranking, source citations, audience-aware access, guardrails, deterministic premium calculations, and a Gradio chat interface.",
     category: "AI & RAG",
     role: "AI Engineer",
     roles: ["ai"],
@@ -149,13 +149,13 @@ export const projects: Project[] = [
     title: "Student Performance ML",
     tagline: "Risk classification for academic performance",
     description:
-      "A leakage-safe binary classification pipeline that uses EDA, preprocessing, and feature engineering to compare models for identifying at-risk students.",
+      "An end-to-end explainable ML system for student academic-risk prediction, with leak-safe tuning, SHAP explanations, fairness and calibration checks, MLflow, FastAPI, Next.js, Docker, and CI.",
     category: "Machine Learning",
     role: "ML Engineer",
     roles: ["ml"],
     period: "2026",
     status: "completed",
-    technologies: ["Python", "scikit-learn", "Pandas", "NumPy", "FastAPI"],
+    technologies: ["Python", "scikit-learn", "SHAP", "MLflow", "FastAPI", "Next.js", "Docker"],
     contributions: [
       "Built a leakage-safe classification pipeline with EDA, preprocessing, and feature engineering",
       "Compared Logistic Regression and Random Forest on an at-risk prediction task",
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     title: "AgroVision",
     tagline: "Plant disease classification",
     description:
-      "A computer-vision project that trains and compares CNN and pretrained vision models for plant disease classification, with attention to controlled-to-field generalization.",
+      "Explainable crop leaf disease classification focused on controlled-to-field generalization, using PyTorch, Grad-CAM, OpenCV, FastAPI, and MLflow.",
     category: "Machine Learning",
     role: "ML Engineer",
     roles: ["ml"],
@@ -221,6 +221,26 @@ export const projects: Project[] = [
     ],
     thumbnail: "/images/projects/tradeflow.webp",
     featured: false,
+  },
+  {
+    slug: "moranet",
+    title: "MoraNET",
+    tagline: "Campus networking with Java NIO",
+    description:
+      "A Java 17 campus networking system built with Java NIO: event-driven TCP chat, token-authorized file transfer, UDP LAN discovery, role-based access control, and a console client, without a thread per client.",
+    category: "Backend & Systems",
+    role: "Software Developer",
+    roles: ["software"],
+    period: "2026",
+    status: "completed",
+    technologies: ["Java 17", "Java NIO", "TCP", "UDP"],
+    contributions: [
+      "Built event-driven TCP chat and token-authorized file transfer",
+      "Added UDP LAN discovery and role-based access control for the console client",
+    ],
+    thumbnail: "/images/projects/moranet.webp",
+    github: "https://github.com/ashmax77/MoraNET",
+    featured: true,
   },
 ];
 

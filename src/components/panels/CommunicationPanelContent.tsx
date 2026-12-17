@@ -53,6 +53,17 @@ export default function CommunicationPanelContent() {
             GitHub · @{profile.handle}
           </a>
 
+          {profile.socials.linkedin && (
+            <a
+              href={profile.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-600/70 px-3.5 py-2 text-xs text-slate-200 hover:border-cyan-400/60"
+            >
+              LinkedIn
+            </a>
+          )}
+
           {profile.email && (
             <a
               href={`mailto:${profile.email}`}

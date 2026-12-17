@@ -272,7 +272,7 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
                 Connect & Direct Routes
               </h2>
               <p className="mt-1 text-sm text-slate-300">
-                Explore independent portfolio routes or reach out via GitHub.
+                Explore independent portfolio routes, or reach out by email, LinkedIn, or GitHub.
               </p>
             </div>
 
