@@ -22,6 +22,7 @@ import {
   projects,
   skillCategories,
 } from "@/content";
+import CvDownloads from "@/components/cv/CvDownloads";
 import RoleFilterChips from "@/components/roles/RoleFilterChips";
 import RoleGroupedProjects from "@/components/roles/RoleGroupedProjects";
 import RoleGroupedSkills from "@/components/roles/RoleGroupedSkills";
@@ -116,6 +117,11 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
             {profile.bio.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+          </div>
+
+          <div className="mt-6 space-y-3 border-t border-sky-400/15 pt-5">
+            <p className="font-mono text-xs tracking-[0.18em] text-cyan-400">ROLE CVs</p>
+            <CvDownloads />
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-sky-400/15 pt-5 font-mono text-xs text-slate-300">

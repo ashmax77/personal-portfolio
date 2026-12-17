@@ -8,7 +8,7 @@ export type WalkInput = {
 };
 
 export type WalkObstacle = {
-  id: LocationId;
+  id: LocationId | "cv-mailbox";
   x: number;
   z: number;
   radius: number;
@@ -147,6 +147,7 @@ export function nearestBuilding(
   let nearestDistance = radius;
 
   for (const obstacle of obstacles) {
+    if (obstacle.id === "cv-mailbox") continue;
     const distance = Math.hypot(position.x - obstacle.x, position.z - obstacle.z);
     if (distance <= nearestDistance) {
       nearest = obstacle.id;

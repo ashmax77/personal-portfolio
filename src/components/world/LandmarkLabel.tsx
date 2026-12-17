@@ -8,6 +8,7 @@ type LandmarkLabelProps = {
   position: [number, number, number];
   active?: boolean;
   accentColor?: string;
+  scale?: [number, number, number];
 };
 
 /**
@@ -20,6 +21,7 @@ export default function LandmarkLabel({
   position,
   active = false,
   accentColor = "#00F0FF",
+  scale = [4.2, 0.78, 1],
 }: LandmarkLabelProps) {
   const texture = useMemo(() => {
     const canvas = document.createElement("canvas");
@@ -65,7 +67,7 @@ export default function LandmarkLabel({
   }, [texture]);
 
   return (
-    <sprite position={position} scale={[4.2, 0.78, 1]}>
+    <sprite position={position} scale={scale}>
       <spriteMaterial map={texture} transparent depthTest={false} />
     </sprite>
   );

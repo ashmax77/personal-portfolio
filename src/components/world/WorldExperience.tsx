@@ -13,6 +13,7 @@ import SkillPanelContent from "@/components/panels/SkillPanelContent";
 import EducationPanelContent from "@/components/panels/EducationPanelContent";
 import AchievementPanelContent from "@/components/panels/AchievementPanelContent";
 import CommunicationPanelContent from "@/components/panels/CommunicationPanelContent";
+import MailboxPanelContent from "@/components/panels/MailboxPanelContent";
 import ClassicPortfolioView from "@/components/common/ClassicPortfolioView";
 import WorldErrorBoundary from "@/components/world/WorldErrorBoundary";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
@@ -43,6 +44,7 @@ export default function WorldExperience() {
   const [worldReady, setWorldReady] = useState(false);
   const [worldError, setWorldError] = useState(false);
   const [selectedId, setSelectedId] = useState<LocationId | null>(null);
+  const [mailboxOpen, setMailboxOpen] = useState(false);
   const [visitedIds, setVisitedIds] = useState<LocationId[]>([]);
   const [resetTrigger, setResetTrigger] = useState(0);
   const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>("night");
@@ -55,9 +57,12 @@ export default function WorldExperience() {
   const playerRef = useRef<PlayerPose>({ x: SPAWN.x, z: SPAWN.z, yaw: 0, moving: false });
   const keysRef = useRef({ forward: false, back: false, left: false, right: false });
   const dismissedRef = useRef<LocationId | null>(null);
+  const mailboxDismissedRef = useRef(false);
 
   const selectDestination = useCallback(
     (id: LocationId, isTour = false) => {
+      setMailboxOpen(false);
+      mailboxDismissedRef.current = false;
       setSelectedId(id);
       setVisitedIds((prev) => {
         if (prev.includes(id)) {
@@ -114,18 +119,43 @@ export default function WorldExperience() {
     [selectDestination]
   );
 
+  const openMailbox = useCallback(() => {
+    mailboxDismissedRef.current = false;
+    setSelectedId(null);
+    setMailboxOpen(true);
+    setTourActive(false);
+    playSelectChime(soundEnabled);
+  }, [soundEnabled]);
+
+  const handleMailboxNearby = useCallback(
+    (near: boolean) => {
+      if (!near) {
+        mailboxDismissedRef.current = false;
+        return;
+      }
+      if (mailboxDismissedRef.current) return;
+      setSelectedId(null);
+      setMailboxOpen(true);
+    },
+    []
+  );
+
   const handleWalkTo = useCallback((id: LocationId) => {
     dismissedRef.current = null;
+    mailboxDismissedRef.current = false;
+    setMailboxOpen(false);
     targetRef.current = id;
     setTourActive(false);
   }, []);
 
   const handleClosePanel = useCallback(() => {
     dismissedRef.current = selectedId;
+    if (mailboxOpen) mailboxDismissedRef.current = true;
     setSelectedId(null);
+    setMailboxOpen(false);
     setTourActive(false);
     playPanelClose(soundEnabled);
-  }, [selectedId, soundEnabled]);
+  }, [mailboxOpen, selectedId, soundEnabled]);
 
   const handleEnter = useCallback(() => setView("world"), []);
   const handleClassic = useCallback(() => setView("classic"), []);
@@ -146,6 +176,8 @@ export default function WorldExperience() {
     setTourActive(true);
     setTourIndex(0);
     dismissedRef.current = null;
+    mailboxDismissedRef.current = false;
+    setMailboxOpen(false);
     targetRef.current = destinations[0].id;
   }, []);
 
@@ -153,6 +185,8 @@ export default function WorldExperience() {
     setTourIndex((prev) => {
       const next = (prev + direction + destinations.length) % destinations.length;
       dismissedRef.current = null;
+      mailboxDismissedRef.current = false;
+      setMailboxOpen(false);
       targetRef.current = destinations[next].id;
       return next;
     });
@@ -164,8 +198,10 @@ export default function WorldExperience() {
 
   const handleResetCamera = useCallback(() => {
     setSelectedId(null);
+    setMailboxOpen(false);
     setTourActive(false);
     dismissedRef.current = null;
+    mailboxDismissedRef.current = false;
     targetRef.current = null;
     setResetTrigger((n) => n + 1);
     playPanelClose(soundEnabled);
@@ -211,6 +247,9 @@ export default function WorldExperience() {
               targetRef={targetRef}
               playerRef={playerRef}
               onNearby={handleNearby}
+              onMailboxNearby={handleMailboxNearby}
+              mailboxSelected={mailboxOpen}
+              onMailboxSelect={openMailbox}
               onSelect={(id) => {
                 setTourActive(false);
                 selectDestination(id);
@@ -258,22 +297,25 @@ export default function WorldExperience() {
       )}
 
       <InformationPanel
-        open={view === "world" && selectedDestination !== null}
+        open={view === "world" && (selectedDestination !== null || mailboxOpen)}
         eyebrow={
-          selectedDestination
-            ? `${selectedDestination.shortCode} // ${selectedDestination.subtitle.toUpperCase()}`
-            : ""
+          mailboxOpen
+            ? "MAIL // ROLE CVs"
+            : selectedDestination
+              ? `${selectedDestination.shortCode} // ${selectedDestination.subtitle.toUpperCase()}`
+              : ""
         }
-        title={selectedDestination?.label ?? ""}
-        subtitle={selectedDestination?.subtitle}
+        title={mailboxOpen ? "CV Mailbox" : (selectedDestination?.label ?? "")}
+        subtitle={mailboxOpen ? "Pick a CV for the role you want" : selectedDestination?.subtitle}
         onClose={handleClosePanel}
       >
-        {selectedDestination?.section === "about" && <AboutPanelContent />}
-        {selectedDestination?.section === "projects" && <ProjectPanelContent />}
-        {selectedDestination?.section === "skills" && <SkillPanelContent />}
-        {selectedDestination?.section === "education" && <EducationPanelContent />}
-        {selectedDestination?.section === "achievements" && <AchievementPanelContent />}
-        {selectedDestination?.section === "contact" && <CommunicationPanelContent />}
+        {mailboxOpen && <MailboxPanelContent />}
+        {!mailboxOpen && selectedDestination?.section === "about" && <AboutPanelContent />}
+        {!mailboxOpen && selectedDestination?.section === "projects" && <ProjectPanelContent />}
+        {!mailboxOpen && selectedDestination?.section === "skills" && <SkillPanelContent />}
+        {!mailboxOpen && selectedDestination?.section === "education" && <EducationPanelContent />}
+        {!mailboxOpen && selectedDestination?.section === "achievements" && <AchievementPanelContent />}
+        {!mailboxOpen && selectedDestination?.section === "contact" && <CommunicationPanelContent />}
       </InformationPanel>
 
       <AnimatePresence>

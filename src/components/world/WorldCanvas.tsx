@@ -25,6 +25,8 @@ import WorldCamera from "./WorldCamera";
 import WorldErrorBoundary from "./WorldErrorBoundary";
 import WorldLocations from "./WorldLocations";
 import WorldModel, { MODEL_URL } from "./WorldModel";
+import CvMailbox from "./CvMailbox";
+import { isNearMailbox, mailboxObstacle } from "@/lib/mailbox";
 
 export type PlayerPose = WalkPoint & { yaw: number; moving: boolean };
 
@@ -37,7 +39,10 @@ type WorldCanvasProps = {
   targetRef: RefObject<LocationId | null>;
   playerRef: RefObject<PlayerPose>;
   onNearby: (id: LocationId | null) => void;
+  onMailboxNearby: (near: boolean) => void;
   onSelect: (id: LocationId) => void;
+  onMailboxSelect: () => void;
+  mailboxSelected: boolean;
   onReady: () => void;
 };
 
@@ -186,12 +191,15 @@ function ProceduralCampus({
   );
 }
 
-const OBSTACLES: WalkObstacle[] = destinations.map((destination) => ({
-  id: destination.id,
-  x: destination.coordinates[0],
-  z: destination.coordinates[2],
-  radius: BUILDING_RADIUS,
-}));
+const OBSTACLES: WalkObstacle[] = [
+  ...destinations.map((destination) => ({
+    id: destination.id,
+    x: destination.coordinates[0],
+    z: destination.coordinates[2],
+    radius: BUILDING_RADIUS,
+  })),
+  mailboxObstacle,
+];
 
 function Walker({
   resetTrigger,
@@ -199,15 +207,18 @@ function Walker({
   targetRef,
   playerRef,
   onNearby,
+  onMailboxNearby,
 }: {
   resetTrigger: number;
   inputRef: RefObject<WalkInput>;
   targetRef: RefObject<LocationId | null>;
   playerRef: RefObject<PlayerPose>;
   onNearby: (id: LocationId | null) => void;
+  onMailboxNearby: (near: boolean) => void;
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const nearbyRef = useRef<LocationId | null>(null);
+  const mailboxNearbyRef = useRef(false);
   const resetRef = useRef(resetTrigger);
   useFrame((_, delta) => {
     const player = playerRef.current;
@@ -251,10 +262,24 @@ function Walker({
       groupRef.current.position.set(player.x, 0, player.z);
       groupRef.current.rotation.y = player.yaw;
     }
-    const nearby = nearestBuilding(player, OBSTACLES, ENTER_RADIUS);
+    const buildingNearby = nearestBuilding(player, OBSTACLES, ENTER_RADIUS);
+    const mailboxDistance = Math.hypot(player.x - mailboxObstacle.x, player.z - mailboxObstacle.z);
+    const mailboxNearby = isNearMailbox(player);
+    const building = buildingNearby
+      ? destinations.find((destination) => destination.id === buildingNearby)
+      : null;
+    const buildingDistance = building
+      ? Math.hypot(player.x - building.coordinates[0], player.z - building.coordinates[2])
+      : Number.POSITIVE_INFINITY;
+    const preferMailbox = mailboxNearby && mailboxDistance <= buildingDistance;
+    const nearby = preferMailbox ? null : buildingNearby;
     if (nearby !== nearbyRef.current) {
       nearbyRef.current = nearby;
       onNearby(nearby);
+    }
+    if (preferMailbox !== mailboxNearbyRef.current) {
+      mailboxNearbyRef.current = preferMailbox;
+      onMailboxNearby(preferMailbox);
     }
   });
 
@@ -270,7 +295,10 @@ export default function WorldCanvas({
   targetRef,
   playerRef,
   onNearby,
+  onMailboxNearby,
   onSelect,
+  onMailboxSelect,
+  mailboxSelected,
   onReady,
 }: WorldCanvasProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -396,12 +424,15 @@ export default function WorldCanvas({
         <ProceduralCampus selectedId={selectedId} animate={shouldAnimate} onSelect={onSelect} />
       )}
 
+      <CvMailbox selected={mailboxSelected} animate={shouldAnimate} onSelect={onMailboxSelect} />
+
       <Walker
         resetTrigger={resetTrigger}
         inputRef={inputRef}
         targetRef={targetRef}
         playerRef={playerRef}
         onNearby={onNearby}
+        onMailboxNearby={onMailboxNearby}
       />
       <WorldCamera player={cameraPlayer} resetTrigger={resetTrigger} />
     </Canvas>
