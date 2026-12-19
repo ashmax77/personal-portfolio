@@ -49,9 +49,9 @@ export default function InformationPanel({
   const slide = prefersReducedMotion
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
     : {
-        initial: { opacity: 0, y: 24 },
-        animate: { opacity: 1, y: 0 },
-        exit: { opacity: 0, y: 24 },
+        initial: { opacity: 0, y: 20, scale: 0.985 },
+        animate: { opacity: 1, y: 0, scale: 1 },
+        exit: { opacity: 0, y: 16, scale: 0.99 },
       };
 
   return (
@@ -74,16 +74,29 @@ export default function InformationPanel({
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="hud-panel-strong absolute inset-x-2 bottom-[5.25rem] top-auto z-40 flex max-h-[42dvh] flex-col rounded-xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-20 sm:max-h-none sm:w-[380px]"
-            transition={{ duration: prefersReducedMotion ? 0.1 : 0.26, ease: "easeOut" }}
+            className="hud-panel-strong absolute inset-x-2 bottom-[5.25rem] top-auto z-40 flex max-h-[42dvh] flex-col overflow-hidden rounded-xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-20 sm:max-h-none sm:w-[380px]"
+            transition={{
+              duration: prefersReducedMotion ? 0.1 : 0.24,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             {...slide}
           >
+            <div
+              aria-hidden="true"
+              className="h-[2px] w-full shrink-0 bg-gradient-to-r from-cyan-400/80 via-sky-400/40 to-transparent"
+            />
             <div className="flex justify-center pt-2 sm:hidden" aria-hidden="true">
               <span className="h-1 w-10 rounded-full bg-slate-600" />
             </div>
             <header className="flex items-start justify-between gap-4 border-b border-sky-400/20 px-5 py-4">
               <div>
-                <p className="font-mono text-[11px] tracking-[0.2em] text-cyan-400">{eyebrow}</p>
+                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.2em] text-cyan-400">
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"
+                    aria-hidden="true"
+                  />
+                  {eyebrow}
+                </p>
                 <h2 id={titleId} className="mt-1 text-xl font-semibold text-slate-50">
                   {title}
                 </h2>

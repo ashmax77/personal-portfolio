@@ -263,6 +263,7 @@ export default function WorldExperience() {
       {view === "world" && canRenderWorld && (
         <>
           <WorldHUD
+            playerRef={playerRef}
             selectedId={selectedId}
             visitedIds={visitedIds}
             timeOfDay={timeOfDay}

@@ -1,5 +1,6 @@
 "use client";
 
+import type { RefObject } from "react";
 import Link from "next/link";
 import {
   Check,
@@ -24,9 +25,12 @@ import { profile } from "@/content/profile";
 import { destinations } from "@/lib/destinations";
 import type { LocationId } from "@/types/portfolio";
 import type { TimeOfDay } from "@/components/world/WorldAtmosphere";
+import type { PlayerPose } from "@/components/world/WorldCanvas";
+import WorldCompass from "./WorldCompass";
 import WorldNavigation from "./WorldNavigation";
 
 type WorldHUDProps = {
+  playerRef: RefObject<PlayerPose>;
   selectedId: LocationId | null;
   visitedIds: LocationId[];
   timeOfDay: TimeOfDay;
@@ -46,6 +50,7 @@ type WorldHUDProps = {
 };
 
 export default function WorldHUD({
+  playerRef,
   selectedId,
   visitedIds,
   timeOfDay,
@@ -198,6 +203,9 @@ export default function WorldHUD({
           </button>
         </div>
       </header>
+
+      {/* Top-Center First-Person Compass */}
+      {!tourActive && <WorldCompass playerRef={playerRef} />}
 
       {/* Guided Tour Controls */}
       {tourActive && (
