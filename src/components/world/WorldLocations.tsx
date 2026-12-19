@@ -10,6 +10,14 @@ import { LANDMARK_MODELS } from "@/lib/modelManifest";
 import CustomGLBAsset from "./CustomGLBAsset";
 import LandmarkLabel from "./LandmarkLabel";
 import WorldErrorBoundary from "./WorldErrorBoundary";
+import {
+  EntrancePortal,
+  HoloWorkstation,
+  PrototypeBench,
+  ServerRackBay,
+  ShowcasePedestal,
+  StudyPodium,
+} from "./WorkspaceProps";
 
 const BASE_WALL = "#1A2438";
 const DARK_METAL = "#0F172A";
@@ -76,6 +84,17 @@ function InteractiveLandmark({
           opacity={active ? 0.92 : 0.25}
         />
       </mesh>
+      {/* Elevated proximity aura ring readable at eye level */}
+      <mesh position={[0, 0.16, 0]}>
+        <cylinderGeometry args={[2.38, 2.38, 0.24, 48, 1, true]} />
+        <meshBasicMaterial
+          color={selected ? "#10B981" : destination.accentColor}
+          side={THREE.DoubleSide}
+          transparent
+          opacity={active ? 0.28 : 0.06}
+          depthWrite={false}
+        />
+      </mesh>
 
       <group
         scale={hovered ? 1.04 : 1}
@@ -124,6 +143,40 @@ function DeveloperHQMesh({
       <RoundedBox args={[3.7, 0.36, 3.7]} radius={0.08} smoothness={2} position={[0, 0.18, 0]}>
         <meshStandardMaterial color={DARK_METAL} metalness={0.5} roughness={0.45} />
       </RoundedBox>
+      {/* Front entry step */}
+      <mesh position={[0, 0.12, 1.92]} castShadow receiveShadow>
+        <boxGeometry args={[1.65, 0.24, 0.4]} />
+        <meshStandardMaterial color={LIGHT_STONE} metalness={0.35} roughness={0.55} />
+      </mesh>
+      {/* Eye-level entrance portal & twin workspace stations */}
+      <group position={[0, 0.36, 0]}>
+        <EntrancePortal yaw={0} offset={1.41} accent={accent} active={active} />
+        <HoloWorkstation
+          position={[-1.18, 0, 1.48]}
+          rotationY={0.3}
+          accent={accent}
+          active={active}
+          animate={animate}
+        />
+        <HoloWorkstation
+          position={[1.18, 0, 1.48]}
+          rotationY={-0.3}
+          accent={accent}
+          active={active}
+          animate={animate}
+        />
+      </group>
+      {/* Warm lower-floor side windows */}
+      {[-1.41, 1.41].map((x) => (
+        <mesh key={x} position={[x, 0.98, 0]} rotation={[0, x > 0 ? Math.PI / 2 : -Math.PI / 2, 0]}>
+          <planeGeometry args={[1.35, 0.42]} />
+          <meshStandardMaterial
+            color="#FEF3C7"
+            emissive="#FDE68A"
+            emissiveIntensity={active ? 0.65 : 0.38}
+          />
+        </mesh>
+      ))}
       {/* Lower command block */}
       <RoundedBox args={[2.8, 1.4, 2.8]} radius={0.1} smoothness={3} position={[0, 1.05, 0]}>
         <meshStandardMaterial
@@ -228,6 +281,24 @@ function ProjectLabMesh({
           roughness={0.5}
         />
       </RoundedBox>
+      {/* Plaza-facing entrance portal, warm lab window & holo prototype bench */}
+      <group position={[-0.5, 0.35, 0]}>
+        <EntrancePortal yaw={-Math.PI / 2} offset={1.11} width={1.1} accent={accent} active={active} />
+        <mesh position={[0, 0.95, 1.11]}>
+          <planeGeometry args={[1.25, 0.45]} />
+          <meshStandardMaterial
+            color="#FEF3C7"
+            emissive="#FDE68A"
+            emissiveIntensity={active ? 0.65 : 0.38}
+          />
+        </mesh>
+      </group>
+      <PrototypeBench
+        position={[-0.45, 0.35, 1.26]}
+        accent={accent}
+        active={active}
+        animate={animate}
+      />
       {/* Glowing skylight strip */}
       <RoundedBox args={[1.5, 0.25, 2.26]} radius={0.05} smoothness={2} position={[-0.5, 1.98, 0]}>
         <meshStandardMaterial
@@ -286,6 +357,19 @@ function TechnologyCenterMesh({
         <cylinderGeometry args={[1.85, 2.05, 0.36, 6]} />
         <meshStandardMaterial color={DARK_METAL} metalness={0.5} roughness={0.45} />
       </mesh>
+      {/* Plaza-facing entrance portal & flanking AI server rack bays */}
+      <group position={[0, 0.36, 0]}>
+        <EntrancePortal yaw={Math.PI / 3} offset={1.24} width={1.08} accent={accent} active={active} />
+        {[Math.PI / 3 + 0.78, Math.PI / 3 - 0.78].map((angle) => (
+          <ServerRackBay
+            key={angle}
+            position={[Math.sin(angle) * 1.52, 0, Math.cos(angle) * 1.52]}
+            rotationY={angle}
+            accent={accent}
+            active={active}
+          />
+        ))}
+      </group>
       <mesh position={[0, 1.55, 0]}>
         <cylinderGeometry args={[1.18, 1.42, 2.4, 6]} />
         <meshStandardMaterial
@@ -358,13 +442,29 @@ function AcademyMesh({ active, accent }: { active: boolean; accent: string }) {
           roughness={0.6}
         />
       </RoundedBox>
-      {/* Front colonnade pillars */}
-      {[-1.1, -0.37, 0.37, 1.1].map((x) => (
+      {/* Front colonnade pillars (open center bay for EntrancePortal) */}
+      {[-1.22, -0.62, 0.62, 1.22].map((x) => (
         <mesh key={x} position={[x, 1.1, 1.1]}>
           <cylinderGeometry args={[0.11, 0.13, 1.48, 8]} />
           <meshStandardMaterial color="#94A3B8" metalness={0.3} roughness={0.45} />
         </mesh>
       ))}
+      {/* Warm library windows + framed entrance portal + study podiums */}
+      {[-0.92, 0.92].map((x) => (
+        <mesh key={x} position={[x, 1.08, 0.96]}>
+          <planeGeometry args={[0.42, 0.68]} />
+          <meshStandardMaterial
+            color="#FEF3C7"
+            emissive="#FDE68A"
+            emissiveIntensity={active ? 0.7 : 0.42}
+          />
+        </mesh>
+      ))}
+      <group position={[0, 0.36, 0]}>
+        <EntrancePortal yaw={0} offset={0.96} width={1.06} accent={accent} active={active} />
+        <StudyPodium position={[-1.32, 0, 1.22]} rotationY={0.25} accent={accent} active={active} />
+        <StudyPodium position={[1.32, 0, 1.22]} rotationY={-0.25} accent={accent} active={active} />
+      </group>
       {/* Glowing frieze / clerestory */}
       <RoundedBox args={[3.15, 0.22, 2.65]} radius={0.04} smoothness={2} position={[0, 1.9, 0.02]}>
         <meshStandardMaterial
@@ -415,9 +515,9 @@ function AchievementHallMesh({
           roughness={0.5}
         />
       </mesh>
-      {/* Rotunda pillars */}
+      {/* Rotunda pillars (offset by pi/8 so +Z bay frames EntrancePortal) */}
       {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-        const angle = (i / 8) * Math.PI * 2;
+        const angle = (i / 8) * Math.PI * 2 + Math.PI / 8;
         return (
           <mesh key={i} position={[Math.cos(angle) * 1.68, 1.1, Math.sin(angle) * 1.68]}>
             <cylinderGeometry args={[0.09, 0.1, 1.48, 8]} />
@@ -425,6 +525,22 @@ function AchievementHallMesh({
           </mesh>
         );
       })}
+      {/* Open bay entrance portal & twin showcase pedestals */}
+      <group position={[0, 0.36, 0]}>
+        <EntrancePortal yaw={0} offset={1.48} width={1.08} accent={accent} active={active} />
+        <ShowcasePedestal
+          position={[-0.92, 0, 1.56]}
+          accent={accent}
+          active={active}
+          animate={animate}
+        />
+        <ShowcasePedestal
+          position={[0.92, 0, 1.56]}
+          accent={accent}
+          active={active}
+          animate={animate}
+        />
+      </group>
       {/* Glowing crown ring */}
       <mesh position={[0, 1.9, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[1.56, 0.08, 8, 24]} />
@@ -505,6 +621,25 @@ function CommunicationHubMesh({
           emissiveIntensity={active ? 0.9 : 0.45}
         />
       </RoundedBox>
+      {/* Plaza-facing entrance portal, warm studio window & comms workstation */}
+      <group position={[0, 0.35, 0]}>
+        <EntrancePortal yaw={-Math.PI / 2} offset={1.16} width={1.08} accent={accent} active={active} />
+        <mesh position={[0, 0.92, 1.16]}>
+          <planeGeometry args={[1.18, 0.48]} />
+          <meshStandardMaterial
+            color="#FEF3C7"
+            emissive="#FDE68A"
+            emissiveIntensity={active ? 0.65 : 0.38}
+          />
+        </mesh>
+        <HoloWorkstation
+          position={[0, 0, -1.32]}
+          rotationY={Math.PI}
+          accent={accent}
+          active={active}
+          animate={animate}
+        />
+      </group>
       {/* Comms mast */}
       <mesh position={[0.42, 2.85, 0]}>
         <cylinderGeometry args={[0.07, 0.14, 1.9, 8]} />

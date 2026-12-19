@@ -15,6 +15,7 @@ type CvMailboxProps = {
 export default function CvMailbox({ selected, animate, onSelect }: CvMailboxProps) {
   const [hovered, setHovered] = useState(false);
   const flagRef = useRef<THREE.Mesh>(null);
+  const cardBadgeRef = useRef<THREE.Group>(null);
   const active = hovered || selected;
 
   useEffect(() => {
@@ -23,9 +24,16 @@ export default function CvMailbox({ selected, animate, onSelect }: CvMailboxProp
     };
   }, []);
 
-  useFrame(({ clock }) => {
-    if (!animate || !flagRef.current) return;
-    flagRef.current.rotation.z = -0.18 + Math.sin(clock.getElapsedTime() * 2.4) * 0.08;
+  useFrame(({ clock }, delta) => {
+    if (!animate) return;
+    const t = clock.getElapsedTime();
+    if (flagRef.current) {
+      flagRef.current.rotation.z = -0.18 + Math.sin(t * 2.4) * 0.08;
+    }
+    if (cardBadgeRef.current) {
+      cardBadgeRef.current.rotation.y += Math.min(delta, 0.05) * 0.9;
+      cardBadgeRef.current.position.y = 1.88 + Math.sin(t * 2.2) * 0.04;
+    }
   });
 
   const handlePointerOver = (event: ThreeEvent<PointerEvent>) => {
@@ -66,6 +74,11 @@ export default function CvMailbox({ selected, animate, onSelect }: CvMailboxProp
           <meshBasicMaterial transparent opacity={0} depthWrite={false} />
         </mesh>
 
+        {/* Octagonal plaza plinth pad (r <= 0.64m, inside MAILBOX_RADIUS = 0.7m) */}
+        <mesh position={[0, 0.03, 0]} castShadow receiveShadow>
+          <cylinderGeometry args={[0.58, 0.64, 0.06, 8]} />
+          <meshStandardMaterial color="#1E293B" roughness={0.65} metalness={0.35} />
+        </mesh>
         <mesh position={[0, 0.08, 0]} castShadow receiveShadow>
           <cylinderGeometry args={[0.28, 0.34, 0.16, 10]} />
           <meshStandardMaterial color="#334155" roughness={0.7} metalness={0.25} />
@@ -86,6 +99,36 @@ export default function CvMailbox({ selected, animate, onSelect }: CvMailboxProp
           <boxGeometry args={[0.28, 0.08, 0.03]} />
           <meshStandardMaterial color="#F8FAFC" roughness={0.5} />
         </mesh>
+        {/* Glowing mail-slot LED strip */}
+        <mesh position={[0, 1.29, 0.22]}>
+          <boxGeometry args={[0.38, 0.025, 0.025]} />
+          <meshStandardMaterial
+            color={active ? "#10B981" : "#38BDF8"}
+            emissive={active ? "#10B981" : "#00F0FF"}
+            emissiveIntensity={active ? 1.5 : 0.85}
+          />
+        </mesh>
+        {/* Floating document/CV card badge */}
+        <group ref={cardBadgeRef} position={[0, 1.88, 0]}>
+          <mesh>
+            <boxGeometry args={[0.24, 0.3, 0.025]} />
+            <meshStandardMaterial
+              color="#E0F2FE"
+              emissive={active ? "#10B981" : "#38BDF8"}
+              emissiveIntensity={active ? 0.9 : 0.45}
+              metalness={0.3}
+              roughness={0.25}
+            />
+          </mesh>
+          <mesh position={[0, 0.05, 0.016]}>
+            <boxGeometry args={[0.14, 0.025, 0.01]} />
+            <meshStandardMaterial color="#0F172A" />
+          </mesh>
+          <mesh position={[0, -0.02, 0.016]}>
+            <boxGeometry args={[0.14, 0.025, 0.01]} />
+            <meshStandardMaterial color="#0F172A" />
+          </mesh>
+        </group>
         <mesh ref={flagRef} position={[0.4, 1.42, 0]} castShadow>
           <boxGeometry args={[0.04, 0.28, 0.16]} />
           <meshStandardMaterial

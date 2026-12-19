@@ -26,7 +26,8 @@ import WorldErrorBoundary from "./WorldErrorBoundary";
 import WorldLocations from "./WorldLocations";
 import WorldModel, { MODEL_URL } from "./WorldModel";
 import CvMailbox from "./CvMailbox";
-import { isNearMailbox, mailboxObstacle } from "@/lib/mailbox";
+import { CampusGroundDetails } from "./WorkspaceProps";
+import { MAILBOX, isNearMailbox, mailboxObstacle } from "@/lib/mailbox";
 
 export type PlayerPose = WalkPoint & { yaw: number; moving: boolean };
 
@@ -170,16 +171,19 @@ function Rock({ position }: { position: [number, number, number] }) {
 
 function ProceduralCampus({
   selectedId,
+  timeOfDay,
   animate,
   onSelect,
 }: {
   selectedId: LocationId | null;
+  timeOfDay: TimeOfDay;
   animate: boolean;
   onSelect: (id: LocationId) => void;
 }) {
   return (
     <>
       <Island />
+      <CampusGroundDetails timeOfDay={timeOfDay} animate={animate} />
       {TREES.map((position, index) => (
         <Tree key={position.join(",")} position={position} scale={0.82 + (index % 4) * 0.12} />
       ))}
@@ -307,6 +311,18 @@ export default function WorldCanvas({
   const cameraPlayer = useMemo(() => playerRef, [playerRef]);
 
   const shouldAnimate = !prefersReducedMotion && !ecoMode;
+  const focusPoint = useMemo<[number, number, number] | null>(() => {
+    if (mailboxSelected) {
+      return [MAILBOX.x, 1.35, MAILBOX.z];
+    }
+    if (selectedId) {
+      const destination = destinations.find((item) => item.id === selectedId);
+      if (destination) {
+        return [destination.coordinates[0], 1.6, destination.coordinates[2]];
+      }
+    }
+    return null;
+  }, [mailboxSelected, selectedId]);
   const isNight = timeOfDay === "night";
   const skyColor = isNight ? "#060A12" : "#8ECAE6";
 
@@ -412,6 +428,7 @@ export default function WorldCanvas({
             fallback={
               <ProceduralCampus
                 selectedId={selectedId}
+                timeOfDay={timeOfDay}
                 animate={shouldAnimate}
                 onSelect={onSelect}
               />
@@ -421,7 +438,12 @@ export default function WorldCanvas({
           </Suspense>
         </WorldErrorBoundary>
       ) : (
-        <ProceduralCampus selectedId={selectedId} animate={shouldAnimate} onSelect={onSelect} />
+        <ProceduralCampus
+          selectedId={selectedId}
+          timeOfDay={timeOfDay}
+          animate={shouldAnimate}
+          onSelect={onSelect}
+        />
       )}
 
       <CvMailbox selected={mailboxSelected} animate={shouldAnimate} onSelect={onMailboxSelect} />
@@ -434,7 +456,12 @@ export default function WorldCanvas({
         onNearby={onNearby}
         onMailboxNearby={onMailboxNearby}
       />
-      <WorldCamera player={cameraPlayer} resetTrigger={resetTrigger} />
+      <WorldCamera
+        player={cameraPlayer}
+        resetTrigger={resetTrigger}
+        animate={shouldAnimate}
+        focusPoint={focusPoint}
+      />
     </Canvas>
   );
 }
