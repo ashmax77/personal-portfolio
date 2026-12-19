@@ -47,6 +47,111 @@ type WorldCanvasProps = {
   onReady: () => void;
 };
 
+const NIGHT_LIGHTING = {
+  sky: new THREE.Color("#060A12"),
+  fogNear: 28,
+  fogFar: 78,
+  ambient: 0.5,
+  hemiSky: new THREE.Color("#BAE6FD"),
+  hemiGround: new THREE.Color("#1E293B"),
+  hemiIntensity: 0.55,
+  dirColor: new THREE.Color("#E0F2FE"),
+  dirIntensity: 1.35,
+  dirPos: new THREE.Vector3(10, 18, 8),
+  exposure: 1.05,
+} as const;
+
+const DAY_LIGHTING = {
+  sky: new THREE.Color("#8ECAE6"),
+  fogNear: 36,
+  fogFar: 96,
+  ambient: 0.72,
+  hemiSky: new THREE.Color("#E0F2FE"),
+  hemiGround: new THREE.Color("#334155"),
+  hemiIntensity: 0.85,
+  dirColor: new THREE.Color("#FFFBEB"),
+  dirIntensity: 2.1,
+  dirPos: new THREE.Vector3(16, 22, 12),
+  exposure: 1.15,
+} as const;
+
+function SceneLightingRig({ timeOfDay, animate }: { timeOfDay: TimeOfDay; animate: boolean }) {
+  const bgRef = useRef<THREE.Color>(null);
+  const fogRef = useRef<THREE.Fog>(null);
+  const ambientRef = useRef<THREE.AmbientLight>(null);
+  const hemiRef = useRef<THREE.HemisphereLight>(null);
+  const dirRef = useRef<THREE.DirectionalLight>(null);
+  const initializedRef = useRef(false);
+
+  useFrame((state, delta) => {
+    const target = timeOfDay === "night" ? NIGHT_LIGHTING : DAY_LIGHTING;
+    const dt = Math.min(delta, 0.05);
+    const alpha = !initializedRef.current || !animate ? 1 : 1 - Math.exp(-4.2 * dt);
+    initializedRef.current = true;
+
+    bgRef.current?.lerp(target.sky, alpha);
+    if (fogRef.current) {
+      fogRef.current.color.lerp(target.sky, alpha);
+      fogRef.current.near = THREE.MathUtils.lerp(fogRef.current.near, target.fogNear, alpha);
+      fogRef.current.far = THREE.MathUtils.lerp(fogRef.current.far, target.fogFar, alpha);
+    }
+    if (ambientRef.current) {
+      ambientRef.current.intensity = THREE.MathUtils.lerp(
+        ambientRef.current.intensity,
+        target.ambient,
+        alpha
+      );
+    }
+    if (hemiRef.current) {
+      hemiRef.current.color.lerp(target.hemiSky, alpha);
+      hemiRef.current.groundColor.lerp(target.hemiGround, alpha);
+      hemiRef.current.intensity = THREE.MathUtils.lerp(
+        hemiRef.current.intensity,
+        target.hemiIntensity,
+        alpha
+      );
+    }
+    if (dirRef.current) {
+      dirRef.current.color.lerp(target.dirColor, alpha);
+      dirRef.current.intensity = THREE.MathUtils.lerp(
+        dirRef.current.intensity,
+        target.dirIntensity,
+        alpha
+      );
+      dirRef.current.position.lerp(target.dirPos, alpha);
+    }
+    state.gl.toneMappingExposure = THREE.MathUtils.lerp(
+      state.gl.toneMappingExposure,
+      target.exposure,
+      alpha
+    );
+  });
+
+  return (
+    <>
+      <color ref={bgRef} attach="background" args={["#060A12"]} />
+      <fog ref={fogRef} attach="fog" args={["#060A12", 28, 78]} />
+      <ambientLight ref={ambientRef} intensity={0.5} />
+      <hemisphereLight ref={hemiRef} args={["#BAE6FD", "#1E293B", 0.55]} />
+      <directionalLight
+        ref={dirRef}
+        castShadow
+        position={[10, 18, 8]}
+        intensity={1.35}
+        color="#E0F2FE"
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
+        shadow-camera-near={2}
+        shadow-camera-far={50}
+        shadow-camera-left={-22}
+        shadow-camera-right={22}
+        shadow-camera-top={22}
+        shadow-camera-bottom={-22}
+      />
+    </>
+  );
+}
+
 const TREES: Array<[number, number, number]> = [
   [-12, 0, -2],
   [-11, 0, 2.5],
@@ -324,7 +429,6 @@ export default function WorldCanvas({
     return null;
   }, [mailboxSelected, selectedId]);
   const isNight = timeOfDay === "night";
-  const skyColor = isNight ? "#060A12" : "#8ECAE6";
 
   useEffect(() => {
     return () => {
@@ -357,7 +461,7 @@ export default function WorldCanvas({
         antialias: true,
         powerPreference: "high-performance",
         toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: isNight ? 1.05 : 1.15,
+        toneMappingExposure: 1.05,
       }}
       onCreated={({ gl, invalidate }) => {
         const canvas = gl.domElement;
@@ -379,8 +483,7 @@ export default function WorldCanvas({
     >
       <AdaptiveDpr pixelated />
       <AdaptiveEvents />
-      <color attach="background" args={[skyColor]} />
-      <fog attach="fog" args={[skyColor, isNight ? 28 : 36, isNight ? 78 : 96]} />
+      <SceneLightingRig timeOfDay={timeOfDay} animate={shouldAnimate} />
 
       <Environment resolution={128}>
         <Lightformer
@@ -399,25 +502,6 @@ export default function WorldCanvas({
           scale={[10, 4, 1]}
         />
       </Environment>
-
-      <ambientLight intensity={isNight ? 0.5 : 0.72} />
-      <hemisphereLight
-        args={[isNight ? "#BAE6FD" : "#E0F2FE", isNight ? "#1E293B" : "#334155", isNight ? 0.55 : 0.85]}
-      />
-      <directionalLight
-        castShadow
-        position={isNight ? [10, 18, 8] : [16, 22, 12]}
-        intensity={isNight ? 1.35 : 2.1}
-        color={isNight ? "#E0F2FE" : "#FFFBEB"}
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
-        shadow-camera-near={2}
-        shadow-camera-far={50}
-        shadow-camera-left={-22}
-        shadow-camera-right={22}
-        shadow-camera-top={22}
-        shadow-camera-bottom={-22}
-      />
 
       <WorldAtmosphere timeOfDay={timeOfDay} animate={shouldAnimate} />
       <ContactShadows position={[0, 0.015, 0]} opacity={0.35} scale={34} blur={2} far={6} frames={1} />
