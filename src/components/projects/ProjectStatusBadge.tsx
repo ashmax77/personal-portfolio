@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, FlaskConical } from "lucide-react";
+import { CheckCircle2, Clock, FlaskConical, Rocket } from "lucide-react";
 import type { Project } from "@/types/portfolio";
 
 const STATUS_STYLES: Record<
@@ -9,6 +9,11 @@ const STATUS_STYLES: Record<
     label: "Completed",
     className: "border-emerald-400/35 bg-emerald-500/10 text-emerald-300",
     Icon: CheckCircle2,
+  },
+  shipped: {
+    label: "Shipped",
+    className: "border-sky-400/35 bg-sky-500/10 text-sky-300",
+    Icon: Rocket,
   },
   "in-progress": {
     label: "In Progress",

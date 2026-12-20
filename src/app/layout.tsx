@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     siteName: "Ashen's World",
     title: "Ashen's World | Game-Engine Inspired Portfolio",
     description:
-      "Explore software engineering, machine learning, and AI engineering projects, case studies, and technical stack inside an interactive 3D campus or Classic View.",
+      "Explore software engineering, machine learning, and AI engineering projects and technical stack inside an interactive 3D campus or Classic View.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Ashen's World | Game-Engine Inspired Portfolio",
     description:
-      "Software engineering, machine learning, and AI engineering portfolio for Ashen Imalsha with standalone case studies.",
+      "Software engineering, machine learning, and AI engineering portfolio for Ashen Imalsha with short project write-ups.",
   },
 };
 

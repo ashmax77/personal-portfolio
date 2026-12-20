@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CodeXml, ExternalLink, Layers, Wrench } from "lucide-react";
+import { ArrowLeft, CodeXml, ExternalLink } from "lucide-react";
 import PageShell from "@/components/common/PageShell";
 import ProjectStatusBadge from "@/components/projects/ProjectStatusBadge";
 import RoleTags from "@/components/roles/RoleTags";
@@ -22,12 +22,12 @@ export async function generateMetadata({
   if (!project) return { title: "Project Not Found" };
 
   return {
-    title: `${project.title} — Case Study`,
+    title: `${project.title}`,
     description: `${project.tagline}. ${project.description}`,
   };
 }
 
-function CaseStudySkeleton() {
+function ProjectPageSkeleton() {
   return (
     <div className="hud-panel-strong animate-pulse space-y-4 rounded-2xl p-6 sm:p-8">
       <div className="h-4 w-36 rounded bg-slate-800" />
@@ -37,21 +37,21 @@ function CaseStudySkeleton() {
   );
 }
 
-export default function ProjectCaseStudyPage({
+export default function ProjectPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <PageShell eyebrow="LAB-02 // PROJECT CASE STUDY">
-      <Suspense fallback={<CaseStudySkeleton />}>
-        <CaseStudyContent params={params} />
+    <PageShell eyebrow="LAB-02 // PROJECT LAB">
+      <Suspense fallback={<ProjectPageSkeleton />}>
+        <ProjectContent params={params} />
       </Suspense>
     </PageShell>
   );
 }
 
-async function CaseStudyContent({
+async function ProjectContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -146,17 +146,15 @@ async function CaseStudyContent({
           )}
         </header>
 
-        {/* 2. Problem & Motivation */}
         {project.problem && (
           <section className="hud-panel space-y-2 rounded-xl p-6">
             <h2 className="font-mono text-xs tracking-[0.2em] text-cyan-400">
-              02 // PROBLEM & MOTIVATION
+              02 // PROBLEM
             </h2>
             <p className="text-sm leading-relaxed text-slate-300 sm:text-base">{project.problem}</p>
           </section>
         )}
 
-        {/* 3 & 4. Role, Personal vs Team Contributions */}
         <section className="grid gap-5 md:grid-cols-2">
           <div className="hud-panel space-y-3 rounded-xl p-6">
             <h2 className="font-mono text-xs tracking-[0.2em] text-cyan-400">
@@ -183,92 +181,18 @@ async function CaseStudyContent({
           )}
         </section>
 
-        {/* 5 & 6. System Architecture & Tech Decisions */}
-        {project.architectureSummary && (
-          <section className="hud-panel space-y-4 rounded-xl p-6">
-            <h2 className="flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-cyan-400">
-              <Layers className="h-4 w-4" aria-hidden="true" />
-              05 // SYSTEM ARCHITECTURE & TECH DECISIONS
-            </h2>
-            <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-              {project.architectureSummary}
-            </p>
-            {project.techDecisions && (
-              <ul className="list-disc space-y-1.5 pl-4 text-sm text-slate-300">
-                {project.techDecisions.map((decision) => (
-                  <li key={decision}>{decision}</li>
-                ))}
-              </ul>
-            )}
-          </section>
-        )}
-
-        {/* 7. Key Implementation Details */}
-        {project.implementationHighlights && (
+        {project.results && (
           <section className="hud-panel space-y-3 rounded-xl p-6">
-            <h2 className="flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-cyan-400">
-              <Wrench className="h-4 w-4" aria-hidden="true" />
-              06 // KEY IMPLEMENTATION DETAILS
+            <h2 className="font-mono text-xs tracking-[0.2em] text-emerald-400">
+              {`${project.teamContributions ? "05" : "04"} // OUTCOME`}
             </h2>
-            <ul className="list-disc space-y-2 pl-4 text-sm text-slate-300">
-              {project.implementationHighlights.map((item) => (
-                <li key={item}>{item}</li>
+            <ul className="list-disc space-y-2 pl-4 text-sm text-slate-200">
+              {project.results.map((result) => (
+                <li key={result}>{result}</li>
               ))}
             </ul>
           </section>
         )}
-
-        {/* 8. Technical Challenges & Solutions */}
-        {project.challenges && (
-          <section className="hud-panel space-y-4 rounded-xl p-6">
-            <h2 className="font-mono text-xs tracking-[0.2em] text-cyan-400">
-              07 // CHALLENGES & SOLUTIONS
-            </h2>
-            <div className="space-y-4">
-              {project.challenges.map((entry) => (
-                <div
-                  key={entry.challenge}
-                  className="rounded-lg border border-sky-400/15 bg-slate-950/60 p-4 text-sm"
-                >
-                  <p className="font-medium text-slate-100">Challenge: {entry.challenge}</p>
-                  <p className="mt-1.5 text-slate-300">Solution: {entry.solution}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* 9 & 10. Results & Lessons Learned */}
-        <section className="grid gap-5 md:grid-cols-2">
-          {project.results && (
-            <div className="hud-panel space-y-3 rounded-xl p-6">
-              <h2 className="font-mono text-xs tracking-[0.2em] text-emerald-400">
-                08 // VERIFIED RESULTS
-              </h2>
-              <ul className="list-disc space-y-2 pl-4 text-sm text-slate-200">
-                {project.results.map((result) => (
-                  <li key={result}>{result}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {(project.lessonsLearned || project.futureImprovements) && (
-            <div className="hud-panel space-y-3 rounded-xl p-6">
-              <h2 className="font-mono text-xs tracking-[0.2em] text-cyan-400">
-                09 // LESSONS & NEXT STEPS
-              </h2>
-              <ul className="list-disc space-y-2 pl-4 text-sm text-slate-300">
-                {project.lessonsLearned?.map((lesson) => <li key={lesson}>{lesson}</li>)}
-                {project.futureImprovements?.map((next) => (
-                  <li key={next} className="text-slate-400">
-                    Next: {next}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </section>
       </article>
   );
 }

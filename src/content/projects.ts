@@ -4,61 +4,27 @@ export const projects: Project[] = [
   {
     slug: "garbo",
     title: "Garbo",
-    tagline: "Smart Waste Management & Collection Coordination Platform",
+    tagline: "Waste collection that residents, crews, and operators can follow",
     description:
-      "A multi-platform smart waste management solution connecting citizens, collection crews, and municipal operators through real-time pickup scheduling, route visibility, and reporting.",
+      "Missed pickups and unclear collection status leave residents and crews out of sync. I led the university team that built Garbo so operators can schedule collection, assign crews, and track requests. The completed system uses a Next.js dashboard, Flutter apps, and a Spring Boot API.",
     problem:
-      "Urban waste collection often suffers from missed pickups, uncoordinated routes, and lack of visibility for residents when reporting overflowing bins or scheduling bulky waste collection.",
+      "Urban collection breaks down when pickups are missed, routes are uncoordinated, and residents cannot see what happened to a report.",
     category: "Full-Stack & Mobile",
     role: "Group Leader & Full-Stack Contributor",
     roles: ["software"],
-    team: "4-member university engineering team",
+    team: "University engineering team",
     period: "2026",
     status: "completed",
     technologies: ["Next.js", "Flutter", "Spring Boot", "PostgreSQL", "REST APIs", "Tailwind CSS"],
     contributions: [
-      "Led sprint planning, system architecture alignment, and milestone tracking across web, mobile, and backend tracks",
-      "Designed the core PostgreSQL relational schema for collection zones, pickup requests, and crew assignments",
-      "Implemented key REST API endpoints in Spring Boot and integrated the Next.js operations dashboard",
+      "Led planning, architecture, and delivery across the web, mobile, and backend tracks",
+      "Designed the PostgreSQL schema and built core Spring Boot APIs plus the operator dashboard",
     ],
     teamContributions: [
-      "Teammates developed the Flutter citizen/driver mobile screens and push notification flows",
-      "Collaborative QA testing and API contract reviews across all 4 team members",
-    ],
-    architectureSummary:
-      "A decoupled three-client architecture: a Next.js web portal for municipal operators, a Flutter mobile app for residents and drivers, and a Spring Boot REST API backed by PostgreSQL for scheduling, role-based access, and status telemetry.",
-    techDecisions: [
-      "Chose Spring Boot + PostgreSQL for strong transactional consistency around pickup assignments and status transitions",
-      "Selected Next.js App Router for the operator dashboard to share TypeScript contracts and enable fast server-rendered reporting views",
-      "Used Flutter for cross-platform citizen and driver apps from a single Dart codebase",
-    ],
-    implementationHighlights: [
-      "Completed: Core domain entities, database migrations, authentication flow, and operator dashboard layout",
-      "In Progress: Live route optimization heuristics and automated driver dispatch notifications",
-    ],
-    challenges: [
-      {
-        challenge: "Keeping web and mobile teams unblocked while API schemas were still evolving.",
-        solution:
-          "Defined versioned OpenAPI/JSON contracts early and seeded mock fixtures so frontend and Flutter development could proceed in parallel.",
-      },
-      {
-        challenge: "Preventing duplicate crew assignments when multiple operators update a zone concurrently.",
-        solution:
-          "Enforced optimistic locking and status-transition validation at the Spring Boot service layer.",
-      },
+      "Teammates built Flutter citizen and driver screens, notifications, and shared QA",
     ],
     results: [
-      "Core scheduling, zone management, and request-tracking workflows verified in integration testing",
-      "Zero schema-drift blockers across web and mobile sprints after adopting shared API contracts",
-    ],
-    lessonsLearned: [
-      "Clear API contracts and ownership boundaries matter more than feature velocity in multi-stack team projects",
-      "Separating completed capabilities from planned milestones builds trust during technical reviews",
-    ],
-    futureImprovements: [
-      "Integrate map-based route clustering for high-density collection zones",
-      "Add IoT fill-level sensor ingestion for smart bin telemetry",
+      "Completed a multi-client collection workflow for scheduling, assignment, and request tracking",
     ],
     thumbnail: "/images/projects/garbo.webp",
     github: "https://github.com/CodeMIndsUoM/Garbo_web_dashboard",
@@ -67,9 +33,11 @@ export const projects: Project[] = [
   {
     slug: "aureli",
     title: "Aureli",
-    tagline: "Personal Finance Platform",
+    tagline: "Personal finance app that shows what is actually spendable",
     description:
-      "A Flutter personal finance app with a Spring Boot REST API. It tracks transactions, savings reserves, category budgets, scheduled bills, and debts, with offline sync.",
+      "Recording past expenses does not tell someone what they can still spend after savings and bills. I built Aureli as a Flutter app with a Spring Boot API for transactions, reserved savings, budgets, scheduled payments, and debts. New transactions can queue offline and sync later. The backend is deployed on Render.",
+    problem:
+      "People lose track of spendable money when savings, upcoming bills, and day-to-day expenses live in separate notes or apps.",
     category: "Full-Stack & Mobile",
     role: "Full-Stack Developer",
     roles: ["software"],
@@ -77,8 +45,11 @@ export const projects: Project[] = [
     status: "completed",
     technologies: ["Flutter", "Spring Boot", "PostgreSQL", "Supabase", "Firebase"],
     contributions: [
-      "Built the Flutter client and Spring Boot APIs for four core finance workflows",
-      "Added scheduled payment reminders and budget alerts with Firebase Cloud Messaging",
+      "Built the Flutter client and Spring Boot APIs for the core money workflows",
+      "Added bill reminders, budget alerts, and offline transaction sync",
+    ],
+    results: [
+      "Completed a working finance app with a live backend and offline-safe transaction entry",
     ],
     thumbnail: "/images/projects/aureli.webp",
     github: "https://github.com/ashmax77/Aureli",
@@ -87,18 +58,23 @@ export const projects: Project[] = [
   {
     slug: "whatsapp-ordering",
     title: "Multi-Agent WhatsApp Ordering System",
-    tagline: "Multilingual WhatsApp ordering with deterministic checkout",
+    tagline: "WhatsApp ordering that keeps prices and confirmations in code",
     description:
-      "A WhatsApp AI ordering assistant for multi-branch restaurants, with multimodal voice and text ordering, hybrid retrieval, and deterministic price guardrails.",
+      "Restaurant customers order in English, Sinhala, Tamil, and Singlish, but prices and order totals cannot be left to a language model. I built a WhatsApp assistant that answers from a knowledge base, takes voice or text orders, and places an order only after a priced summary is confirmed. Live retrieval checks passed on 19 December 2026.",
+    problem:
+      "A chat model can invent menu facts or totals, which is unsafe when a customer is placing a real order.",
     category: "AI & Backend",
     role: "AI / Backend Developer",
     roles: ["ai"],
     period: "2026",
-    status: "in-progress",
-    technologies: ["Python", "FastAPI", "Node.js", "Redis", "Docker", "Prometheus"],
+    status: "completed",
+    technologies: ["Python", "FastAPI", "Node.js", "Gemini", "PostgreSQL", "Docker"],
     contributions: [
-      "Connected WhatsApp messaging to backend ordering, cart, and confirmation flows",
-      "Supported multilingual text and voice ordering with documented conversation and load tests",
+      "Connected WhatsApp messaging to grounded answers, cart building, and order confirmation",
+      "Kept pricing, delivery checks, and order placement in deterministic backend tools",
+    ],
+    results: [
+      "Live retrieval gate passed: Recall@4 59/63, Hit@1 62/63, and 0 internal leaks",
     ],
     thumbnail: "/images/projects/whatsapp-ordering.webp",
     github: "https://github.com/ashmax77/whatsapp-agent-ochestrate",
@@ -107,9 +83,11 @@ export const projects: Project[] = [
   {
     slug: "dengue-early-warning",
     title: "Dengue Early Warning system",
-    tagline: "Public health intelligence for dengue risk in Sri Lanka",
+    tagline: "District-level dengue risk tools for Sri Lanka",
     description:
-      "A public-health platform for district-level dengue forecasts, habitat risk assessment, and multilingual guidance, with tools for case forecasts and potential mosquito breeding-site detection.",
+      "Public-health teams need earlier, local dengue signals instead of waiting for scattered reports. I contribute to a platform for district forecasts, habitat risk, and multilingual guidance. The current build covers forecasting work, geospatial risk views, and an assistant grounded in official health guidance.",
+    problem:
+      "Dengue response is slower when case trends, breeding-site risk, and public guidance are hard to read in one place.",
     category: "AI & Public Health",
     role: "ML / Full-Stack Contributor",
     roles: ["ml", "ai"],
@@ -117,8 +95,8 @@ export const projects: Project[] = [
     status: "in-progress",
     technologies: ["Python", "FastAPI", "Next.js", "PyTorch", "PostgreSQL", "LangGraph"],
     contributions: [
-      "Worked on dengue forecasting and a multilingual assistant grounded in official health guidance",
-      "Targeted tools for case forecasts, geospatial risk views, and habitat detection",
+      "Worked on dengue forecasting and a multilingual assistant grounded in official guidance",
+      "Helped shape tools for case forecasts, geospatial risk views, and habitat detection",
     ],
     thumbnail: "/images/projects/dengue-early-warning.webp",
     github: "https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka",
@@ -127,9 +105,11 @@ export const projects: Project[] = [
   {
     slug: "shieldbot",
     title: "ShieldBot",
-    tagline: "Production-oriented insurance RAG pipeline",
+    tagline: "Insurance assistant that answers only from approved documents",
     description:
-      "A RAG assistant for Ceylon Shield Insurance with hybrid retrieval, reranking, source citations, audience-aware access, guardrails, deterministic premium calculations, and a Gradio chat interface.",
+      "Insurance answers go wrong when a chatbot mixes old policies, internal notes, or invented premiums. I built ShieldBot for a fictional insurer so customer and staff modes retrieve the right documents, cite sources, and send premium maths to a calculator. On a 20-question set it reached Hit@6 of 100% and a guardrail pass rate of 100%.",
+    problem:
+      "A general chatbot can quote a superseded policy, leak internal guidance, or invent a premium figure.",
     category: "AI & RAG",
     role: "AI Engineer",
     roles: ["ai"],
@@ -137,19 +117,25 @@ export const projects: Project[] = [
     status: "completed",
     technologies: ["Python", "OpenAI API", "Chroma", "BM25", "Sentence Transformers", "Gradio"],
     contributions: [
-      "Built hybrid retrieval, reranking, audience filtering, and cited answers over insurance documents",
-      "Evaluated retrieval quality and guardrail behavior on a fixed question set",
+      "Built hybrid retrieval, reranking, audience filtering, and cited answers",
+      "Added guardrails and a deterministic premium calculator, then evaluated a fixed question set",
+    ],
+    results: [
+      "Hit@6 100%, MRR 0.963, and guardrail pass rate 100% on the 20-question evaluation set",
     ],
     thumbnail: "/images/projects/shieldbot.webp",
     github: "https://github.com/ashmax77/ShieldBot",
+    demo: "https://ashenimalsha7-shieldbot.hf.space",
     featured: true,
   },
   {
     slug: "student-performance-ml",
     title: "Student Performance ML",
-    tagline: "Risk classification for academic performance",
+    tagline: "Early-warning classifier for academically at-risk students",
     description:
-      "An end-to-end explainable ML system for student academic-risk prediction, with leak-safe tuning, SHAP explanations, fairness and calibration checks, MLflow, FastAPI, Next.js, Docker, and CI.",
+      "Many student-grade models look accurate because they use later exam marks that would not exist at warning time. I built a leak-safe classifier on the UCI maths dataset, with SHAP explanations and a FastAPI plus Next.js review screen. At the chosen threshold the model caught 23 of 26 at-risk students in the held-out test set.",
+    problem:
+      "An early-warning model is misleading if it trains on the same grades it is supposed to predict.",
     category: "Machine Learning",
     role: "ML Engineer",
     roles: ["ml"],
@@ -157,8 +143,11 @@ export const projects: Project[] = [
     status: "completed",
     technologies: ["Python", "scikit-learn", "SHAP", "MLflow", "FastAPI", "Next.js", "Docker"],
     contributions: [
-      "Built a leakage-safe classification pipeline with EDA, preprocessing, and feature engineering",
-      "Compared Logistic Regression and Random Forest on an at-risk prediction task",
+      "Built a leakage-safe pipeline that excludes term and final grades from the features",
+      "Compared models, set a recall-focused threshold, and served explanations through an API and UI",
+    ],
+    results: [
+      "Held-out recall 0.885 and F1 0.622 at threshold 0.36, with human review required on every prediction",
     ],
     thumbnail: "/images/projects/student-performance-ml.webp",
     github: "https://github.com/ashmax77/student-performance-ml",
@@ -167,9 +156,11 @@ export const projects: Project[] = [
   {
     slug: "agrovision",
     title: "AgroVision",
-    tagline: "Plant disease classification",
+    tagline: "Leaf-disease models tested beyond clean lab photos",
     description:
-      "Explainable crop leaf disease classification focused on controlled-to-field generalization, using PyTorch, Grad-CAM, OpenCV, FastAPI, and MLflow.",
+      "Plant-disease models often score well on tidy lab images and fail on field photos. I am building AgroVision to classify tomato and potato leaf disease, explain predictions with Grad-CAM, and measure the drop from controlled images to field images. The current repository is the research layout; training and the demo app are still in progress.",
+    problem:
+      "A high score on controlled leaf photos does not show whether a model will work on cluttered field images.",
     category: "Machine Learning",
     role: "ML Engineer",
     roles: ["ml"],
@@ -177,8 +168,8 @@ export const projects: Project[] = [
     status: "in-progress",
     technologies: ["Python", "PyTorch", "TorchVision", "OpenCV", "Grad-CAM"],
     contributions: [
-      "Training and comparing custom CNN and pretrained vision models with augmentation and regularization",
-      "Evaluating macro F1, per-class recall, and controlled-to-field generalization",
+      "Defined the controlled-to-field evaluation setup for tomato and potato disease classes",
+      "Set up model comparison, Grad-CAM review, and the planned FastAPI and Next.js demo path",
     ],
     thumbnail: "/images/projects/agrovision.webp",
     github: "https://github.com/ashmax77/AgroVision",
@@ -187,18 +178,23 @@ export const projects: Project[] = [
   {
     slug: "movewell",
     title: "MoveWell",
-    tagline: "Clinical booking platform",
+    tagline: "Clinic booking for patients and practitioner schedules",
     description:
-      "A Next.js booking platform for patient appointments and real-time practitioner schedule management, using Firebase for auth, data, and serverless booking workflows.",
+      "Clinic booking breaks when patients cannot see open slots and staff cannot keep the day current. I shipped MoveWell as a Next.js booking app with Firebase auth, stored schedules, and serverless booking flows. Patients can request appointments and practitioners can manage the live schedule.",
+    problem:
+      "Appointment booking fails when availability, patient requests, and the practitioner calendar are not kept in one system.",
     category: "Full-Stack Web",
     role: "Full-Stack Developer",
     roles: ["software"],
     period: "2026",
-    status: "in-progress",
+    status: "shipped",
     technologies: ["Next.js", "React", "Tailwind CSS", "Firebase Auth", "Firestore", "Cloud Functions"],
     contributions: [
-      "Developing appointment booking and practitioner schedule management in Next.js",
-      "Integrating Firebase Auth, Firestore, Cloud Functions, and Hosting for serverless booking",
+      "Built appointment booking and practitioner schedule management in Next.js",
+      "Connected Firebase Auth, Firestore, Cloud Functions, and Hosting for the shipped booking flow",
+    ],
+    results: [
+      "Shipped a working booking flow for patient appointments and live practitioner schedules",
     ],
     thumbnail: "/images/projects/movewell.webp",
     featured: true,
@@ -206,9 +202,11 @@ export const projects: Project[] = [
   {
     slug: "tradeflow",
     title: "TradeFlow",
-    tagline: "Inventory and procurement SaaS",
+    tagline: "Inventory and procurement prototype for multi-tenant stock control",
     description:
-      "A planned multi-tenant inventory and procurement SaaS with React interfaces, REST APIs, role-based access, and transactional stock reservations.",
+      "Growing sellers lose track of stock when purchasing, reservations, and role access live in separate sheets. I am prototyping TradeFlow as a multi-tenant inventory and procurement app with React screens, REST APIs, and reserved stock. The current work is the product design and planned service boundaries, not a finished deployment.",
+    problem:
+      "Stock counts drift when several people buy, reserve, and sell the same items without shared records.",
     category: "Full-Stack Web",
     role: "Full-Stack Developer",
     roles: ["software"],
@@ -216,8 +214,8 @@ export const projects: Project[] = [
     status: "prototype",
     technologies: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Docker"],
     contributions: [
-      "Designing multi-tenant inventory, procurement workflows, and role-based access",
-      "Planning secure REST APIs, stock reservations, and automated workflow tests",
+      "Designed multi-tenant inventory, procurement workflows, and role-based access",
+      "Planned the REST APIs, stock reservations, and workflow tests for the prototype",
     ],
     thumbnail: "/images/projects/tradeflow.webp",
     featured: false,
@@ -225,9 +223,11 @@ export const projects: Project[] = [
   {
     slug: "moranet",
     title: "MoraNET",
-    tagline: "Campus networking with Java NIO",
+    tagline: "Campus chat and file transfer without a thread per client",
     description:
-      "A Java 17 campus networking system built with Java NIO: event-driven TCP chat, token-authorized file transfer, UDP LAN discovery, role-based access control, and a console client, without a thread per client.",
+      "A campus chat server becomes expensive if every connected student needs its own thread. I built MoraNET with Java NIO so one event loop can handle chat, token-based file transfer, LAN discovery, and role checks. The completed system includes a console client and a local web dashboard for the same backend.",
+    problem:
+      "A thread-per-client campus server wastes resources and makes chat, files, and access control harder to keep consistent.",
     category: "Backend & Systems",
     role: "Software Developer",
     roles: ["software"],
@@ -235,8 +235,11 @@ export const projects: Project[] = [
     status: "completed",
     technologies: ["Java 17", "Java NIO", "TCP", "UDP"],
     contributions: [
-      "Built event-driven TCP chat and token-authorized file transfer",
-      "Added UDP LAN discovery and role-based access control for the console client",
+      "Built event-driven TCP chat and token-authorized file transfer on Java NIO",
+      "Added UDP LAN discovery, role-based access control, and a console client",
+    ],
+    results: [
+      "Completed a working campus network with chat, file transfer, discovery, and role checks",
     ],
     thumbnail: "/images/projects/moranet.webp",
     github: "https://github.com/ashmax77/MoraNET",

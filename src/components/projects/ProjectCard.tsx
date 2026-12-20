@@ -6,10 +6,9 @@ import ProjectStatusBadge from "./ProjectStatusBadge";
 
 type ProjectCardProps = {
   project: Project;
-  compact?: boolean;
 };
 
-export default function ProjectCard({ project, compact = false }: ProjectCardProps) {
+export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className="hud-panel group flex flex-col justify-between rounded-xl p-5 transition-colors hover:border-cyan-300/45">
       <div>
@@ -31,9 +30,7 @@ export default function ProjectCard({ project, compact = false }: ProjectCardPro
         </h3>
         <p className="mt-1 text-sm font-medium text-sky-300/90">{project.tagline}</p>
 
-        {!compact && (
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">{project.description}</p>
-        )}
+        <p className="mt-3 text-sm leading-relaxed text-slate-300">{project.description}</p>
 
         <p className="mt-3 font-mono text-xs text-slate-400">
           Role: <span className="text-slate-200">{project.role}</span>
@@ -56,7 +53,7 @@ export default function ProjectCard({ project, compact = false }: ProjectCardPro
           href={`/projects/${project.slug}`}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-cyan-300 transition-colors hover:text-cyan-100 focus-visible:outline focus-visible:outline-cyan-400"
         >
-          Read Case Study
+          Project details
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </Link>
 

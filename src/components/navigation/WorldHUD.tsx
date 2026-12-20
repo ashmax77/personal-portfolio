@@ -166,7 +166,7 @@ export default function WorldHUD({
             className="hud-panel hidden items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-slate-200 transition-colors hover:text-cyan-200 md:inline-flex"
           >
             <Compass className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
-            Case Studies
+            Projects
           </Link>
 
           <a

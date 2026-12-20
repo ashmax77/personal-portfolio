@@ -23,7 +23,7 @@ export const destinations: WorldDestination[] = [
     section: "projects",
     label: "Project Lab",
     shortCode: "LAB-02",
-    subtitle: "Projects & Case Studies",
+    subtitle: "Projects",
     hotkey: "2",
     coordinates: [8, 0, -3],
     cameraPosition: [15, 7.5, 4],

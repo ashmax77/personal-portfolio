@@ -98,7 +98,7 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
                 href="/projects"
                 className="rounded-lg border border-cyan-300/45 bg-cyan-400/15 px-4 py-2 text-sm font-medium text-cyan-100 transition-colors hover:bg-cyan-400/25"
               >
-                All Case Studies
+                All Projects
               </Link>
               <a
                 href={profile.socials.github}
@@ -163,7 +163,7 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
               <p className="font-mono text-xs tracking-[0.2em] text-cyan-400">LAB-02 // PROJECT LAB</p>
               <h2 className="mt-1 flex items-center gap-2 text-2xl font-semibold text-slate-50">
                 <FolderGit2 className="h-5 w-5 text-cyan-300" aria-hidden="true" />
-                Featured Projects
+                Projects
               </h2>
             </div>
             <Link

@@ -65,7 +65,7 @@ export interface Project {
   roles: SpecialistRole[];
   team?: string;
   period: string;
-  status: "completed" | "in-progress" | "prototype";
+  status: "completed" | "shipped" | "in-progress" | "prototype";
   technologies: string[];
   contributions: string[];
   teamContributions?: string[];
