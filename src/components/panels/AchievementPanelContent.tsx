@@ -1,10 +1,12 @@
-import { Award, ExternalLink } from "lucide-react";
-import { achievements } from "@/content/achievements";
+import { Award } from "lucide-react";
+import AchievementProofLink from "@/components/achievements/AchievementProofLink";
+import { achievements, schoolAchievements } from "@/content/achievements";
+import type { AchievementItem } from "@/types/portfolio";
 
-export default function AchievementPanelContent() {
+function AchievementCards({ items }: { items: AchievementItem[] }) {
   return (
     <div className="space-y-3">
-      {achievements.map((item) => (
+      {items.map((item) => (
         <article
           key={item.id}
           className="rounded-xl border border-sky-400/20 bg-slate-950/60 p-4"
@@ -21,19 +23,24 @@ export default function AchievementPanelContent() {
           <p className="text-xs text-sky-300">{item.issuer}</p>
           <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.description}</p>
 
-          {item.credentialUrl && (
-            <a
-              href={item.credentialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-1 text-xs text-cyan-300 hover:text-cyan-100"
-            >
-              View Credential
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
-          )}
+          {item.credentialUrl && <AchievementProofLink href={item.credentialUrl} />}
         </article>
       ))}
+    </div>
+  );
+}
+
+export default function AchievementPanelContent() {
+  return (
+    <div className="space-y-5">
+      <section className="space-y-3">
+        <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-300">University</h3>
+        <AchievementCards items={achievements} />
+      </section>
+      <section className="space-y-3">
+        <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-300">School</h3>
+        <AchievementCards items={schoolAchievements} />
+      </section>
     </div>
   );
 }

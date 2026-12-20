@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test src/lib/roles.test.ts src/lib/walk.test.ts src/lib/mailbox.test.ts src/content/cvs.test.ts src/content/profile.test.ts src/content/projects.test.ts src/content/skills.test.ts src/content/education.test.ts",
+    "test": "node --experimental-strip-types --test src/lib/roles.test.ts src/lib/walk.test.ts src/lib/mailbox.test.ts src/content/cvs.test.ts src/content/profile.test.ts src/content/projects.test.ts src/content/skills.test.ts src/content/education.test.ts src/content/achievements.test.ts",
     "model:inspect": "gltf-transform inspect public/models/world.glb",
     "model:optimize": "gltf-transform optimize public/models/world.glb public/models/world.optimized.glb --texture-compress webp"
   },

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import {
   achievements,
+  schoolAchievements,
   education,
   experience,
   profile,
@@ -23,6 +24,7 @@ import {
   skillCategories,
 } from "@/content";
 import CvDownloads from "@/components/cv/CvDownloads";
+import AchievementProofLink from "@/components/achievements/AchievementProofLink";
 import RoleFilterChips from "@/components/roles/RoleFilterChips";
 import RoleGroupedProjects from "@/components/roles/RoleGroupedProjects";
 import RoleGroupedSkills from "@/components/roles/RoleGroupedSkills";
@@ -279,17 +281,38 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
             </h2>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
-            {achievements.map((item) => (
-              <div key={item.id} className="hud-panel rounded-xl p-5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-300">
-                  {item.category} · {item.date}
-                </p>
-                <h3 className="mt-1.5 font-semibold text-slate-100">{item.title}</h3>
-                <p className="mt-0.5 text-xs text-sky-300">{item.issuer}</p>
-                <p className="mt-2.5 text-sm text-slate-300">{item.description}</p>
-              </div>
-            ))}
+          <div className="space-y-3">
+            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">University</h3>
+            <div className="grid gap-4 md:grid-cols-3">
+              {achievements.map((item) => (
+                <div key={item.id} className="hud-panel rounded-xl p-5">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-300">
+                    {item.category} · {item.date}
+                  </p>
+                  <h3 className="mt-1.5 font-semibold text-slate-100">{item.title}</h3>
+                  <p className="mt-0.5 text-xs text-sky-300">{item.issuer}</p>
+                  <p className="mt-2.5 text-sm text-slate-300">{item.description}</p>
+                  {item.credentialUrl && <AchievementProofLink href={item.credentialUrl} />}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">School</h3>
+            <div className="grid gap-4 md:grid-cols-3">
+              {schoolAchievements.map((item) => (
+                <div key={item.id} className="hud-panel rounded-xl p-5">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-300">
+                    {item.category} · {item.date}
+                  </p>
+                  <h3 className="mt-1.5 font-semibold text-slate-100">{item.title}</h3>
+                  <p className="mt-0.5 text-xs text-sky-300">{item.issuer}</p>
+                  <p className="mt-2.5 text-sm text-slate-300">{item.description}</p>
+                  {item.credentialUrl && <AchievementProofLink href={item.credentialUrl} />}
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
