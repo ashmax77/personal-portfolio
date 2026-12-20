@@ -31,7 +31,7 @@ export default function RoleGroupedProjects({
             </div>
             <div className={compact ? "space-y-4" : "grid gap-5 md:grid-cols-2"}>
               {roleProjects.map((project) => (
-                <ProjectCard key={`${role}-${project.slug}`} project={project} />
+                <ProjectCard key={`${role}-${project.slug}`} project={project} compact={compact} />
               ))}
             </div>
           </section>

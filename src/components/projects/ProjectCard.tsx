@@ -6,9 +6,10 @@ import ProjectStatusBadge from "./ProjectStatusBadge";
 
 type ProjectCardProps = {
   project: Project;
+  compact?: boolean;
 };
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, compact = false }: ProjectCardProps) {
   return (
     <article className="hud-panel group flex flex-col justify-between rounded-xl p-5 transition-colors hover:border-cyan-300/45">
       <div>
@@ -30,7 +31,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         </h3>
         <p className="mt-1 text-sm font-medium text-sky-300/90">{project.tagline}</p>
 
-        <p className="mt-3 text-sm leading-relaxed text-slate-300">{project.description}</p>
+        {!compact && (
+          <p className="mt-3 text-sm leading-relaxed text-slate-300">{project.description}</p>
+        )}
 
         <p className="mt-3 font-mono text-xs text-slate-400">
           Role: <span className="text-slate-200">{project.role}</span>
