@@ -91,7 +91,6 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
                 {profile.name}
               </h1>
               <p className="mt-1 text-lg text-cyan-300">{profile.role}</p>
-              <p className="mt-2 text-sm italic text-slate-400">{profile.tagline}</p>
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -110,6 +109,16 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
                 <CodeXml className="h-4 w-4" aria-hidden="true" />
                 GitHub
               </a>
+              {profile.socials.linkedin && (
+                <a
+                  href={profile.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-600/70 px-4 py-2 text-sm text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
+                >
+                  LinkedIn
+                </a>
+              )}
             </div>
           </div>
 
@@ -118,6 +127,17 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {profile.interests.map((interest) => (
+              <li
+                key={interest}
+                className="rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-100"
+              >
+                {interest}
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-6 space-y-3 border-t border-sky-400/15 pt-5">
             <p className="font-mono text-xs tracking-[0.18em] text-cyan-400">ROLE CVs</p>
@@ -131,7 +151,7 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
             </span>
             <span className="inline-flex items-center gap-1.5 text-emerald-300">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              {profile.availability}
+              Looking for: {profile.availability}
             </span>
           </div>
         </section>

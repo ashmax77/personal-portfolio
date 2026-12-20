@@ -97,7 +97,6 @@ export default function WorldHUD({
           </div>
           <h1 className="mt-1 text-base font-semibold text-slate-50 sm:text-lg">{profile.name}</h1>
           <p className="text-xs text-cyan-200/90 sm:text-sm">{profile.role}</p>
-          <p className="mt-1 hidden text-xs text-slate-400 sm:block">{profile.tagline}</p>
         </div>
 
         <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-2">

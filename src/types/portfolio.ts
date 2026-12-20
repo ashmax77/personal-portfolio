@@ -37,7 +37,6 @@ export interface ProfileData {
   name: string;
   handle: string;
   role: string;
-  tagline: string;
   bio: string[];
   location: string;
   availability: string;
