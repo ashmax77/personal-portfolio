@@ -47,7 +47,7 @@ export const destinations: WorldDestination[] = [
     section: "education",
     label: "Academy",
     shortCode: "ACAD-04",
-    subtitle: "Education & Coursework",
+    subtitle: "Education",
     hotkey: "4",
     coordinates: [-7.5, 0, 6],
     cameraPosition: [-1, 7.5, 13],

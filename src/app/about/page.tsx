@@ -34,11 +34,16 @@ export default function AboutPage() {
                 <span className="font-mono text-xs text-cyan-300">{item.period}</span>
               </div>
               <p className="mt-0.5 text-sm text-sky-300">{item.institution}</p>
-              <ul className="mt-3 list-disc space-y-1 pl-4 text-sm text-slate-300">
-                {item.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
+              {item.cgpa && (
+                <p className="mt-1 font-mono text-xs text-slate-300">CGPA {item.cgpa}</p>
+              )}
+              {item.highlights.length > 0 && (
+                <ul className="mt-3 list-disc space-y-1 pl-4 text-sm text-slate-300">
+                  {item.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </section>

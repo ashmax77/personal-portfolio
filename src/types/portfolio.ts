@@ -103,6 +103,7 @@ export interface EducationItem {
   field: string;
   period: string;
   status: "completed" | "in-progress";
+  cgpa?: string;
   highlights: string[];
   coursework: string[];
 }

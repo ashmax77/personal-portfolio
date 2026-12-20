@@ -209,21 +209,28 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
                   <span className="font-mono text-xs text-cyan-300">{item.period}</span>
                 </div>
                 <p className="text-sm text-sky-300">{item.institution}</p>
-                <ul className="list-disc space-y-1 pl-4 text-sm text-slate-300">
-                  {item.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {item.coursework.map((course) => (
-                    <span
-                      key={course}
-                      className="rounded border border-slate-700 bg-slate-950/70 px-2 py-0.5 text-xs text-slate-300"
-                    >
-                      {course}
-                    </span>
-                  ))}
-                </div>
+                {item.cgpa && (
+                  <p className="font-mono text-xs text-slate-300">CGPA {item.cgpa}</p>
+                )}
+                {item.highlights.length > 0 && (
+                  <ul className="list-disc space-y-1 pl-4 text-sm text-slate-300">
+                    {item.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                )}
+                {item.coursework.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {item.coursework.map((course) => (
+                      <span
+                        key={course}
+                        className="rounded border border-slate-700 bg-slate-950/70 px-2 py-0.5 text-xs text-slate-300"
+                      >
+                        {course}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </section>
