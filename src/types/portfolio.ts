@@ -84,7 +84,7 @@ export interface Project {
 
 export interface SkillItem {
   name: string;
-  level: "core" | "proficient" | "familiar";
+  confidence: number;
   note?: string;
 }
 
