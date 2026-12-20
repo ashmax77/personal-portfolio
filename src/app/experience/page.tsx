@@ -36,16 +36,18 @@ export default function ExperiencePage() {
                     <li key={h}>{h}</li>
                   ))}
                 </ul>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {item.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-sky-400/20 bg-slate-950/70 px-2 py-0.5 font-mono text-xs text-slate-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                {item.technologies.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {item.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded border border-sky-400/20 bg-slate-950/70 px-2 py-0.5 font-mono text-xs text-slate-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Briefcase, CodeXml, Mail } from "lucide-react";
+import CvDownloads from "@/components/cv/CvDownloads";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 
@@ -42,6 +43,8 @@ export default function CommunicationPanelContent() {
       {/* Direct Channels */}
       <section className="space-y-3 border-t border-sky-400/15 pt-4">
         <h3 className="font-mono text-xs tracking-[0.18em] text-cyan-400">DIRECT CHANNELS</h3>
+        <p className="text-xs text-emerald-300">{profile.availability}</p>
+        <p className="text-xs text-slate-400">{profile.location}</p>
         <div className="flex flex-wrap gap-2">
           <a
             href={profile.socials.github}
@@ -70,7 +73,7 @@ export default function CommunicationPanelContent() {
               className="inline-flex items-center gap-2 rounded-lg border border-slate-600/70 px-3.5 py-2 text-xs text-slate-200 hover:border-cyan-400/60"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
-              Email
+              {profile.email}
             </a>
           )}
 
@@ -82,6 +85,11 @@ export default function CommunicationPanelContent() {
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
+      </section>
+
+      <section className="space-y-3 border-t border-sky-400/15 pt-4">
+        <h3 className="font-mono text-xs tracking-[0.18em] text-cyan-400">ROLE CVS</h3>
+        <CvDownloads compact />
       </section>
     </div>
   );

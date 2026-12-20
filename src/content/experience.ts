@@ -16,17 +16,16 @@ export const experience: ExperienceItem[] = [
     technologies: ["Next.js", "Spring Boot", "PostgreSQL", "Flutter"],
   },
   {
-    id: "independent-builder",
-    role: "Independent Software, ML, and AI Engineer",
-    organization: "Personal Engineering Portfolio & Prototypes",
-    period: "2024 — Present",
+    id: "ies-labs-member",
+    role: "Member — IES Labs",
+    organization: "Faculty of IT, University of Moratuwa",
+    period: "2025 — Present",
     type: "academic",
     summary:
-      "Designing and shipping software systems, machine learning models, applied AI assistants, and performance-budgeted 3D web experiences.",
+      "Contribute to the design and development of software for the Faculty of IT within an engineering team.",
     highlights: [
-      "Built Ashen's World using demand-rendered React Three Fiber paired with accessible Next.js App Router pages",
-      "Built portfolio projects including Aureli, ShieldBot, Student Performance ML, and a WhatsApp ordering assistant",
+      "Contribute to the design and development of software for the Faculty of IT within an engineering team.",
     ],
-    technologies: ["Next.js", "TypeScript", "Python", "PyTorch", "Three.js"],
+    technologies: [],
   },
 ];

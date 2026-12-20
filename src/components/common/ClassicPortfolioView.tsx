@@ -328,29 +328,40 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
                 Connect & Direct Routes
               </h2>
               <p className="mt-1 text-sm text-slate-300">
-                Explore independent portfolio routes, or reach out by email, LinkedIn, or GitHub.
+                {profile.availability}. Reach out by email, LinkedIn, or GitHub.
               </p>
+              <p className="mt-1 text-sm text-slate-400">{profile.location}</p>
             </div>
 
             <div className="flex flex-wrap gap-2 text-sm">
-              <Link
-                href="/about"
-                className="rounded-lg border border-sky-400/25 px-3 py-2 text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200"
+              <a
+                href={profile.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-cyan-300/40 bg-cyan-400/10 px-3 py-2 text-cyan-100 hover:bg-cyan-400/20"
               >
-                /about
-              </Link>
-              <Link
-                href="/projects"
-                className="rounded-lg border border-sky-400/25 px-3 py-2 text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200"
-              >
-                /projects
-              </Link>
-              <Link
-                href="/experience"
-                className="rounded-lg border border-sky-400/25 px-3 py-2 text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200"
-              >
-                /experience
-              </Link>
+                <CodeXml className="h-4 w-4" aria-hidden="true" />
+                GitHub · @{profile.handle}
+              </a>
+              {profile.socials.linkedin && (
+                <a
+                  href={profile.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-sky-400/25 px-3 py-2 text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200"
+                >
+                  LinkedIn
+                </a>
+              )}
+              {profile.email && (
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-2 rounded-lg border border-sky-400/25 px-3 py-2 text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  {profile.email}
+                </a>
+              )}
               <Link
                 href="/contact"
                 className="rounded-lg border border-sky-400/25 px-3 py-2 text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200"
@@ -358,6 +369,10 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
                 /contact
               </Link>
             </div>
+          </div>
+          <div className="mt-5">
+            <p className="mb-3 font-mono text-xs tracking-[0.18em] text-cyan-400">ROLE CVS</p>
+            <CvDownloads />
           </div>
         </section>
       </main>

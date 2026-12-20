@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CodeXml, Mail, MapPin, Sparkles } from "lucide-react";
 import PageShell from "@/components/common/PageShell";
+import CvDownloads from "@/components/cv/CvDownloads";
 import { profile } from "@/content/profile";
 
 export const metadata: Metadata = {
@@ -49,6 +50,16 @@ export default function ContactPage() {
             <CodeXml className="h-4 w-4" aria-hidden="true" />
             GitHub · @{profile.handle}
           </a>
+          {profile.socials.linkedin && (
+            <a
+              href={profile.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-600/70 px-4 py-2.5 text-sm text-slate-100 hover:border-cyan-400/60"
+            >
+              LinkedIn
+            </a>
+          )}
           {profile.email && (
             <a
               href={`mailto:${profile.email}`}
@@ -58,6 +69,11 @@ export default function ContactPage() {
               {profile.email}
             </a>
           )}
+        </div>
+
+        <div className="space-y-3">
+          <p className="font-mono text-xs tracking-[0.18em] text-cyan-400">ROLE CVS</p>
+          <CvDownloads />
         </div>
       </section>
     </PageShell>
