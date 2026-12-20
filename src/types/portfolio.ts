@@ -42,7 +42,6 @@ export interface ProfileData {
   location: string;
   availability: string;
   interests: string[];
-  resumeUrl: string;
   email: string;
   socials: {
     github: string;

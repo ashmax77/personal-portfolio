@@ -15,7 +15,6 @@ export const profile: ProfileData = {
   location: "Sri Lanka",
   availability: "Open to Software Engineering and AI/ML internships",
   interests: ["Software Engineering", "Machine Learning", "Applied AI", "Full-Stack Systems"],
-  resumeUrl: "/resume.pdf",
   email: "ashenimalsha7@gmail.com",
   socials: {
     github: "https://github.com/ashmax77",
