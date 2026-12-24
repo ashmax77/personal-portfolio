@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { useReducedMotion } from "motion/react";
 import { AlertTriangle, LayoutList, Play, SkipForward } from "lucide-react";
+import BootHud from "@/components/onboarding/BootHud";
+import { bootLines, bootReadyLine, bootWelcomeLine } from "@/content/boot";
+import { DECRYPT_MS, bootProgress, revealedCharsAt, streamText } from "@/lib/bootDecrypt";
+import { withBasePath } from "@/lib/modelManifest";
 
-const BOOT_LINES = [
-  "INITIALIZING ASHEN'S WORLD...",
-  "Loading developer environment...",
-  "Loading projects...",
-  "Loading achievements...",
-] as const;
-
-const LINE_INTERVAL_MS = 420;
+const TOTAL_CHARS = bootLines.reduce((sum, line) => sum + line.length, 0);
 
 type BootSequenceProps = {
   /** True once the 3D engine chunk has loaded and the WebGL context rendered its first frame. */
@@ -26,6 +24,34 @@ type BootSequenceProps = {
 
 const emptySubscribe = () => () => {};
 
+function lineWindow(revealedChars: number) {
+  if (revealedChars <= 0) {
+    return { visibleCount: 1, revealed: 0, activeLine: bootLines[0] };
+  }
+
+  let remaining = revealedChars;
+  let visibleCount = 0;
+  let revealed = 0;
+
+  for (const line of bootLines) {
+    visibleCount += 1;
+    if (remaining < line.length) {
+      return { visibleCount, revealed: remaining, activeLine: line };
+    }
+    remaining -= line.length;
+    revealed = line.length;
+    if (remaining === 0) {
+      return { visibleCount, revealed, activeLine: line };
+    }
+  }
+
+  return {
+    visibleCount: bootLines.length,
+    revealed: bootLines[bootLines.length - 1].length,
+    activeLine: bootLines[bootLines.length - 1],
+  };
+}
+
 export default function BootSequence({
   worldReady,
   webglSupported,
@@ -39,57 +65,110 @@ export default function BootSequence({
     () => true,
     () => false
   );
-  const [animatedCount, setAnimatedCount] = useState(0);
+  // useReducedMotion() is null on the server and can be true on the client's first paint.
+  const reduceMotion = hydrated && Boolean(prefersReducedMotion);
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const [videoFailed, setVideoFailed] = useState(false);
   const enterButtonRef = useRef<HTMLButtonElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (!hydrated || reduceMotion) return;
 
-    const intervalId = window.setInterval(() => {
-      setAnimatedCount((count) => {
-        if (count >= BOOT_LINES.length) {
-          window.clearInterval(intervalId);
-          return count;
-        }
-        return count + 1;
-      });
-    }, LINE_INTERVAL_MS);
+    const start = performance.now();
+    let frame = 0;
+    let lastChars = -1;
+    let lastTick = -1;
 
-    return () => window.clearInterval(intervalId);
-  }, [prefersReducedMotion]);
+    const step = (now: number) => {
+      const nextElapsed = Math.min(DECRYPT_MS, now - start);
+      const nextChars = revealedCharsAt(nextElapsed, TOTAL_CHARS);
+      const nextTick = Math.floor(nextElapsed / 56);
+      const complete = nextElapsed >= DECRYPT_MS;
 
-  const visibleCount = hydrated && prefersReducedMotion ? BOOT_LINES.length : animatedCount;
-  const linesComplete = visibleCount >= BOOT_LINES.length;
+      if (nextChars !== lastChars || nextTick !== lastTick || complete) {
+        lastChars = nextChars;
+        lastTick = nextTick;
+        setElapsedMs(nextElapsed);
+      }
+
+      if (!complete) {
+        frame = window.requestAnimationFrame(step);
+      }
+    };
+
+    frame = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(frame);
+  }, [hydrated, reduceMotion]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (reduceMotion) {
+      video.pause();
+      return;
+    }
+    void video.play().catch((error: unknown) => {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      setVideoFailed(true);
+    });
+  }, [reduceMotion]);
+
+  const revealedChars = reduceMotion ? TOTAL_CHARS : revealedCharsAt(elapsedMs, TOTAL_CHARS);
+  const streamTick = Math.floor(elapsedMs / 56);
+  const windowState = lineWindow(reduceMotion ? TOTAL_CHARS : revealedChars);
+  const visibleCount = hydrated || reduceMotion ? windowState.visibleCount : 0;
+  const activeLine = windowState.activeLine;
+  const revealed = reduceMotion ? activeLine.length : windowState.revealed;
+  const linesComplete = revealedChars >= TOTAL_CHARS;
   const hasFailure = webglSupported === false || worldError;
   const systemReady = linesComplete && worldReady && !hasFailure;
+  const decrypting = !systemReady && !hasFailure;
 
   useEffect(() => {
     if (systemReady) enterButtonRef.current?.focus();
   }, [systemReady]);
 
-  // Honest progress: boot copy stages + real engine readiness (no artificial delay).
-  const stageProgress = (visibleCount / BOOT_LINES.length) * 0.6;
-  const engineProgress = worldReady ? 0.4 : 0;
-  const progress = Math.round((stageProgress + engineProgress) * 100);
+  const progress = bootProgress(revealedChars, TOTAL_CHARS, worldReady, linesComplete);
 
   return (
     <section
       aria-label="Ashen's World boot sequence"
-      className="engine-grid-bg absolute inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="absolute inset-0 z-50 flex items-center justify-center overflow-hidden p-4 sm:p-6"
     >
+      <Image
+        src="/images/boot-cipher-video.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
+      {!videoFailed && (
+        <video
+          ref={videoRef}
+          className="cipher-video absolute inset-0 h-full w-full object-cover"
+          src={withBasePath("/videos/boot-cipher.mp4")}
+          poster={withBasePath("/images/boot-cipher-video.jpg")}
+          muted
+          loop
+          playsInline
+          autoPlay
+          aria-hidden="true"
+          onError={() => setVideoFailed(true)}
+        />
+      )}
+      <div className="absolute inset-0 bg-[#040810]/34" />
       <div className="hud-scanlines pointer-events-none absolute inset-0" />
+      <div
+        className="cipher-scan pointer-events-none absolute inset-x-0 h-24"
+        aria-hidden="true"
+      />
+      <BootHud ready={systemReady} sealed={hasFailure} />
 
-      <div className="hud-panel-strong relative w-full max-w-xl rounded-xl">
-        {/* Terminal title bar */}
-        <div className="flex items-center justify-between border-b border-sky-400/20 px-4 py-2.5">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
-          </div>
-          <p className="font-mono text-[11px] tracking-[0.2em] text-slate-400">
-            ASHENS_WORLD://BOOT
-          </p>
+      <div className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-cyan-300/30 bg-[#071018]/78 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-md">
+        <div className="flex items-center justify-between border-b border-cyan-300/15 px-4 py-2.5">
+          <p className="font-mono text-[11px] tracking-[0.22em] text-cyan-200/80">ASHEN://CIPHER</p>
           <button
             type="button"
             onClick={onEnter}
@@ -101,49 +180,69 @@ export default function BootSequence({
           </button>
         </div>
 
-        {/* Terminal output */}
         <div
           className="min-h-[260px] space-y-2 px-5 py-5 font-mono text-sm sm:text-[15px]"
           role="log"
           aria-live="polite"
         >
-          {BOOT_LINES.slice(0, visibleCount).map((line, index) => (
-            <p
-              key={line}
-              className={
-                index === 0
-                  ? "pb-2 font-semibold tracking-wide text-cyan-300"
-                  : "text-slate-300"
-              }
-            >
-              <span className="mr-2 text-sky-500/70" aria-hidden="true">
-                &gt;
-              </span>
-              {line}
-            </p>
-          ))}
+          {bootLines.slice(0, visibleCount).map((line, index) => {
+            const isActive = index === visibleCount - 1 && !linesComplete && !reduceMotion;
+            const display = isActive ? streamText(line, revealed, streamTick) : line;
+            const showOk = !isActive && (index < visibleCount - 1 || linesComplete);
+
+            return (
+              <p
+                key={line}
+                className={
+                  index === 0
+                    ? "cipher-line flex items-start justify-between gap-3 pb-2 font-semibold tracking-[0.16em] text-cyan-300"
+                    : "cipher-line flex items-start justify-between gap-3 text-slate-300"
+                }
+              >
+                <span>
+                  <span className="mr-2 text-cyan-500/70" aria-hidden="true">
+                    {index === 0 ? "#" : ">"}
+                  </span>
+                  {display}
+                  {isActive && (
+                    <span className="ml-1 inline-block animate-pulse text-cyan-300" aria-hidden="true">
+                      _
+                    </span>
+                  )}
+                </span>
+                {showOk && (
+                  <span className="shrink-0 font-mono text-[10px] tracking-[0.18em] text-emerald-400">
+                    OK
+                  </span>
+                )}
+              </p>
+            );
+          })}
 
           {linesComplete && !worldReady && !hasFailure && (
             <p className="text-slate-400">
-              <span className="mr-2 text-sky-500/70" aria-hidden="true">
+              <span className="mr-2 text-cyan-500/70" aria-hidden="true">
                 &gt;
               </span>
-              Compiling 3D environment
+              awaiting world key
               <span className="ml-1 inline-block animate-pulse">_</span>
             </p>
           )}
 
           {systemReady && (
             <>
-              <p className="pt-3 font-semibold tracking-wide text-emerald-400">
-                <span className="mr-2 text-emerald-500/70" aria-hidden="true">
-                  &gt;
+              <p className="flex items-start justify-between gap-3 pt-3 font-semibold tracking-wide text-emerald-400">
+                <span>
+                  <span className="mr-2 text-emerald-500/70" aria-hidden="true">
+                    &gt;
+                  </span>
+                  {bootReadyLine}
                 </span>
-                SYSTEM READY.
+                <span className="shrink-0 font-mono text-[10px] tracking-[0.18em] text-emerald-300">
+                  OPEN
+                </span>
               </p>
-              <p className="pt-2 text-lg font-semibold text-slate-50 sm:text-xl">
-                Take a look at Ashen&apos;s World, then walk it yourself.
-              </p>
+              <p className="pt-2 text-lg font-semibold text-slate-50 sm:text-xl">{bootWelcomeLine}</p>
             </>
           )}
 
@@ -161,22 +260,21 @@ export default function BootSequence({
             </div>
           )}
 
-          {!linesComplete && !hasFailure && (
+          {visibleCount === 0 && !hasFailure && (
             <span className="inline-block animate-pulse text-cyan-300" aria-hidden="true">
               _
             </span>
           )}
         </div>
 
-        {/* Progress + actions */}
-        <div className="space-y-4 border-t border-sky-400/15 px-5 py-4">
+        <div className="space-y-4 border-t border-cyan-300/15 px-5 py-4">
           <div>
             <div className="mb-1.5 flex justify-between font-mono text-[11px] text-slate-400">
-              <span>{hasFailure ? "BOOT HALTED" : systemReady ? "ENGINE ONLINE" : "LOADING"}</span>
+              <span>{hasFailure ? "CHANNEL SEALED" : systemReady ? "CHANNEL OPEN" : "DECRYPTING"}</span>
               <span>{hasFailure ? "--" : `${progress}%`}</span>
             </div>
             <div
-              className="h-1 overflow-hidden rounded-full bg-slate-800"
+              className="relative h-1.5 overflow-hidden rounded-full bg-slate-800"
               role="progressbar"
               aria-label="World loading progress"
               aria-valuemin={0}
@@ -184,11 +282,14 @@ export default function BootSequence({
               aria-valuenow={hasFailure ? 0 : progress}
             >
               <div
-                className={`h-full rounded-full transition-[width] duration-300 ${
+                className={`cipher-progress-fill h-full rounded-full ${
                   hasFailure ? "bg-amber-400" : "bg-gradient-to-r from-sky-500 to-cyan-300"
                 }`}
                 style={{ width: `${hasFailure ? 100 : progress}%` }}
               />
+              {decrypting && progress > 0 && (
+                <div className="cipher-progress-scan pointer-events-none absolute inset-y-0 w-16" />
+              )}
             </div>
           </div>
 
@@ -208,7 +309,11 @@ export default function BootSequence({
                 type="button"
                 onClick={onEnter}
                 disabled={!systemReady}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-cyan-300/50 bg-cyan-400/15 px-5 py-2.5 text-sm font-semibold text-cyan-100 transition-colors hover:bg-cyan-400/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:cursor-not-allowed disabled:opacity-40"
+                className={`inline-flex items-center justify-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:cursor-not-allowed disabled:opacity-40 ${
+                  systemReady
+                    ? "cipher-enter-ready border-cyan-200/80 bg-cyan-400/25 text-cyan-50"
+                    : "border-cyan-300/50 bg-cyan-400/15 text-cyan-100"
+                }`}
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
                 Enter World

@@ -38,10 +38,13 @@
 </div>
 
 ```text
-> INITIALIZING ASHEN'S WORLD...
-> LOADING 3D CAMPUS, WORKSPACES & TYPED CONTENT...
-> SYSTEM READY.
-> Welcome, Explorer!
+> ASHEN://CIPHER
+> opening sealed channel...
+> deriving session key  7F A2 19 C4
+> verifying cipher hash...
+> unlocking six sectors...
+> CHANNEL OPEN.
+> The cipher is decrypted. Walk it yourself.
 ```
 
 <!--
