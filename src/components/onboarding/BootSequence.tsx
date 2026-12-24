@@ -7,6 +7,7 @@ import { AlertTriangle, LayoutList, Play, SkipForward } from "lucide-react";
 import BootHud from "@/components/onboarding/BootHud";
 import { bootLines, bootReadyLine, bootWelcomeLine } from "@/content/boot";
 import { DECRYPT_MS, bootProgress, revealedCharsAt, streamText } from "@/lib/bootDecrypt";
+import { readBootMotionHint } from "@/lib/bootMotionHint";
 import { withBasePath } from "@/lib/modelManifest";
 
 const TOTAL_CHARS = bootLines.reduce((sum, line) => sum + line.length, 0);
@@ -67,6 +68,7 @@ export default function BootSequence({
   );
   // useReducedMotion() is null on the server and can be true on the client's first paint.
   const reduceMotion = hydrated && Boolean(prefersReducedMotion);
+  const motionHint = useSyncExternalStore(emptySubscribe, readBootMotionHint, () => null);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [videoFailed, setVideoFailed] = useState(false);
   const enterButtonRef = useRef<HTMLButtonElement>(null);
@@ -134,7 +136,7 @@ export default function BootSequence({
   return (
     <section
       aria-label="Ashen's World boot sequence"
-      className="absolute inset-0 z-50 flex items-center justify-center overflow-hidden p-4 sm:p-6"
+      className="absolute inset-0 z-50 flex flex-col overflow-hidden p-4 sm:p-6"
     >
       <Image
         src="/images/boot-cipher-video.jpg"
@@ -166,7 +168,8 @@ export default function BootSequence({
       />
       <BootHud ready={systemReady} sealed={hasFailure} />
 
-      <div className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-cyan-300/30 bg-[#071018]/78 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-md">
+      <div className="relative z-10 flex min-h-0 w-full flex-1 items-center justify-center overflow-y-auto">
+        <div className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-cyan-300/30 bg-[#071018]/78 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-md">
         <div className="flex items-center justify-between border-b border-cyan-300/15 px-4 py-2.5">
           <p className="font-mono text-[11px] tracking-[0.22em] text-cyan-200/80">ASHEN://CIPHER</p>
           <button
@@ -321,7 +324,18 @@ export default function BootSequence({
             )}
           </div>
         </div>
+        </div>
       </div>
+
+      {motionHint && (
+        <p className="relative z-10 mx-auto mt-3 w-full max-w-xl shrink-0 px-1 text-center font-mono text-[11px] leading-relaxed text-cyan-50 [text-shadow:0_1px_10px_rgba(0,0,0,0.9)] sm:mt-4 sm:text-xs">
+          To watch the video play, the letter stream, and the bar climb from 0 to 100:
+          <br />
+          {motionHint === "windows"
+            ? "Open Windows Settings → Accessibility → Visual effects → Animation effects, and turn it on."
+            : "Open System Settings → Accessibility → Motion → Reduce motion, and turn it off. On macOS Sequoia and earlier, use Accessibility → Display."}
+        </p>
+      )}
     </section>
   );
 }
