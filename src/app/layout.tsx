@@ -16,6 +16,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const ogImage = {
+  url: `${SITE_URL}/og.png`,
+  width: 1200,
+  height: 630,
+  alt: "Ashen's World campus, with Ashen Imalsha's name and the walkable portfolio buildings",
+  type: "image/png",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -31,12 +39,14 @@ export const metadata: Metadata = {
     title: "Ashen's World | Game-Engine Inspired Portfolio",
     description:
       "Explore software engineering, machine learning, and AI engineering projects and technical stack inside an interactive 3D campus or Classic View.",
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "Ashen's World | Game-Engine Inspired Portfolio",
     description:
       "Software engineering, machine learning, and AI engineering portfolio for Ashen Imalsha with short project write-ups.",
+    images: [ogImage.url],
   },
 };
 

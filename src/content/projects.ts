@@ -26,7 +26,7 @@ export const projects: Project[] = [
     results: [
       "Completed a multi-client collection workflow for scheduling, assignment, and request tracking",
     ],
-    thumbnail: "/images/projects/garbo.webp",
+    thumbnail: "/images/projects/garbo.png",
     github: "https://github.com/CodeMIndsUoM/Garbo_web_dashboard",
     featured: true,
   },
@@ -51,9 +51,9 @@ export const projects: Project[] = [
     results: [
       "Completed a working finance app with a live backend and offline-safe transaction entry",
     ],
-    thumbnail: "/images/projects/aureli.webp",
+    thumbnail: "/images/projects/aureli.png",
     github: "https://github.com/ashmax77/Aureli",
-    featured: true,
+    featured: false,
   },
   {
     slug: "whatsapp-ordering",
@@ -76,9 +76,8 @@ export const projects: Project[] = [
     results: [
       "Live retrieval gate passed: Recall@4 59/63, Hit@1 62/63, and 0 internal leaks",
     ],
-    thumbnail: "/images/projects/whatsapp-ordering.webp",
     github: "https://github.com/ashmax77/whatsapp-agent-ochestrate",
-    featured: true,
+    featured: false,
   },
   {
     slug: "dengue-early-warning",
@@ -98,9 +97,8 @@ export const projects: Project[] = [
       "Worked on dengue forecasting and a multilingual assistant grounded in official guidance",
       "Helped shape tools for case forecasts, geospatial risk views, and habitat detection",
     ],
-    thumbnail: "/images/projects/dengue-early-warning.webp",
     github: "https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka",
-    featured: true,
+    featured: false,
   },
   {
     slug: "shieldbot",
@@ -123,7 +121,7 @@ export const projects: Project[] = [
     results: [
       "Hit@6 100%, MRR 0.963, and guardrail pass rate 100% on the 20-question evaluation set",
     ],
-    thumbnail: "/images/projects/shieldbot.webp",
+    thumbnail: "/images/projects/shieldbot.png",
     github: "https://github.com/ashmax77/ShieldBot",
     demo: "https://ashenimalsha7-shieldbot.hf.space",
     featured: true,
@@ -149,7 +147,7 @@ export const projects: Project[] = [
     results: [
       "Held-out recall 0.885 and F1 0.622 at threshold 0.36, with human review required on every prediction",
     ],
-    thumbnail: "/images/projects/student-performance-ml.webp",
+    thumbnail: "/images/projects/student-performance-ml.png",
     github: "https://github.com/ashmax77/student-performance-ml",
     featured: true,
   },
@@ -171,9 +169,8 @@ export const projects: Project[] = [
       "Defined the controlled-to-field evaluation setup for tomato and potato disease classes",
       "Set up model comparison, Grad-CAM review, and the planned FastAPI and Next.js demo path",
     ],
-    thumbnail: "/images/projects/agrovision.webp",
     github: "https://github.com/ashmax77/AgroVision",
-    featured: true,
+    featured: false,
   },
   {
     slug: "movewell",
@@ -196,7 +193,8 @@ export const projects: Project[] = [
     results: [
       "Shipped a working booking flow for patient appointments and live practitioner schedules",
     ],
-    thumbnail: "/images/projects/movewell.webp",
+    thumbnail: "/images/projects/movewell.png",
+    demo: "https://physiotherapist-portfolio.web.app/",
     featured: true,
   },
   {
@@ -217,7 +215,6 @@ export const projects: Project[] = [
       "Designed multi-tenant inventory, procurement workflows, and role-based access",
       "Planned the REST APIs, stock reservations, and workflow tests for the prototype",
     ],
-    thumbnail: "/images/projects/tradeflow.webp",
     featured: false,
   },
   {
@@ -241,11 +238,13 @@ export const projects: Project[] = [
     results: [
       "Completed a working campus network with chat, file transfer, discovery, and role checks",
     ],
-    thumbnail: "/images/projects/moranet.webp",
+    thumbnail: "/images/projects/moranet.png",
     github: "https://github.com/ashmax77/MoraNET",
-    featured: true,
+    featured: false,
   },
 ];
+
+export const featuredProjects = projects.filter((project) => project.featured);
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

@@ -325,7 +325,7 @@ export default function BootSequence({
 
       {motionHint && (
         <p className="relative z-10 mx-auto mt-3 w-full max-w-xl shrink-0 px-1 text-center font-mono text-[11px] leading-relaxed text-cyan-50 [text-shadow:0_1px_10px_rgba(0,0,0,0.9)] sm:mt-4 sm:text-xs">
-          To watch the video play, the letter stream, and the bar climb from 0 to 100:
+          To watch the video play, the letter stream, and the bar reach 100% after the cipher finishes:
           <br />
           {motionHint === "windows"
             ? "Open Windows Settings → Accessibility → Visual effects → Animation effects, and turn it on."

@@ -35,6 +35,11 @@ export default function CommunicationPanelContent() {
               </div>
               <p className="text-xs text-sky-300">{item.organization}</p>
               <p className="mt-2 text-xs leading-relaxed text-slate-300">{item.summary}</p>
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-slate-400">
+                {item.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

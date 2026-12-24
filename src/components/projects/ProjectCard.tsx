@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, CodeXml, ExternalLink } from "lucide-react";
 import RoleTags from "@/components/roles/RoleTags";
 import type { Project } from "@/types/portfolio";
+import ProjectShot from "./ProjectShot";
 import ProjectStatusBadge from "./ProjectStatusBadge";
 
 type ProjectCardProps = {
@@ -11,7 +12,9 @@ type ProjectCardProps = {
 
 export default function ProjectCard({ project, compact = false }: ProjectCardProps) {
   return (
-    <article className="hud-panel group flex flex-col justify-between rounded-xl p-5 transition-colors hover:border-cyan-300/45">
+    <article className="hud-panel group flex flex-col justify-between overflow-hidden rounded-xl transition-colors hover:border-cyan-300/45">
+      <ProjectShot project={project} className="h-44 w-full object-cover object-top" />
+      <div className="flex flex-1 flex-col justify-between p-5">
       <div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono text-[11px] tracking-[0.16em] text-cyan-400">
@@ -84,6 +87,7 @@ export default function ProjectCard({ project, compact = false }: ProjectCardPro
             </a>
           )}
         </div>
+      </div>
       </div>
     </article>
   );

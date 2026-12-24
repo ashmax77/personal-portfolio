@@ -76,7 +76,7 @@ export interface Project {
   results?: string[];
   lessonsLearned?: string[];
   futureImprovements?: string[];
-  thumbnail: string;
+  thumbnail?: string;
   github?: string;
   demo?: string;
   featured: boolean;

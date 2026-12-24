@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { projects } from "@/content/projects";
+import { featuredProjects } from "@/content/projects";
 import RoleFilterChips from "@/components/roles/RoleFilterChips";
 import RoleGroupedProjects from "@/components/roles/RoleGroupedProjects";
 import type { RoleFilter } from "@/lib/roles";
@@ -14,7 +14,7 @@ export default function ProjectPanelContent() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
-        <span>{projects.length} engineering builds</span>
+        <span>{featuredProjects.length} featured builds</span>
         <Link
           href="/projects"
           className="inline-flex items-center gap-1 font-mono text-cyan-300 hover:text-cyan-100"
@@ -25,7 +25,7 @@ export default function ProjectPanelContent() {
       </div>
 
       <RoleFilterChips value={filter} onChange={setFilter} />
-      <RoleGroupedProjects projects={projects} filter={filter} compact />
+      <RoleGroupedProjects projects={featuredProjects} filter={filter} compact />
     </div>
   );
 }

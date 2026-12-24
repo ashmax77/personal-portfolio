@@ -20,7 +20,7 @@ import {
   education,
   experience,
   profile,
-  projects,
+  featuredProjects,
   skillCategories,
 } from "@/content";
 import CvDownloads from "@/components/cv/CvDownloads";
@@ -58,7 +58,10 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
             </span>
           </div>
 
-          <nav aria-label="Portfolio sections" className="hidden items-center gap-4 text-xs text-slate-300 md:flex">
+          <nav
+            aria-label="Portfolio sections"
+            className="order-last flex w-full flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-300 md:order-none md:w-auto"
+          >
             {SECTION_LINKS.map((item) => (
               <a
                 key={item.href}
@@ -177,7 +180,7 @@ export default function ClassicPortfolioView({ onReturnToWorld }: ClassicPortfol
           </div>
 
           <RoleFilterChips value={roleFilter} onChange={setRoleFilter} />
-          <RoleGroupedProjects projects={projects} filter={roleFilter} />
+          <RoleGroupedProjects projects={featuredProjects} filter={roleFilter} />
         </section>
 
         {/* Skills */}

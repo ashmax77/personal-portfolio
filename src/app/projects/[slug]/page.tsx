@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CodeXml, ExternalLink } from "lucide-react";
 import PageShell from "@/components/common/PageShell";
+import ProjectShot from "@/components/projects/ProjectShot";
 import ProjectStatusBadge from "@/components/projects/ProjectStatusBadge";
 import RoleTags from "@/components/roles/RoleTags";
 import { getProjectBySlug, projects } from "@/content/projects";
@@ -72,7 +73,11 @@ async function ProjectContent({
         </Link>
 
         {/* 1. Overview & Metadata */}
-        <header className="hud-panel-strong space-y-5 rounded-2xl p-6 sm:p-8">
+        <header className="hud-panel-strong space-y-5 overflow-hidden rounded-2xl p-6 sm:p-8">
+          <ProjectShot
+            project={project}
+            className="-mx-6 -mt-6 mb-1 max-h-[28rem] w-[calc(100%+3rem)] object-cover object-top sm:-mx-8 sm:-mt-8 sm:w-[calc(100%+4rem)]"
+          />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-xs tracking-[0.2em] text-cyan-400">
               {project.category.toUpperCase()} · {project.period}

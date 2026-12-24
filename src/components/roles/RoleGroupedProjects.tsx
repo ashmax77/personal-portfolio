@@ -18,6 +18,7 @@ export default function RoleGroupedProjects({
       {SPECIALIST_ROLES.map((role) => {
         if (filter !== "all" && filter !== role) return null;
         const roleProjects = projects.filter((project) => project.roles.includes(role));
+        if (roleProjects.length === 0) return null;
         return (
           <section key={role} className="space-y-4" aria-labelledby={`role-${role}-heading`}>
             <div>
