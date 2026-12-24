@@ -16,14 +16,10 @@ import CommunicationPanelContent from "@/components/panels/CommunicationPanelCon
 import MailboxPanelContent from "@/components/panels/MailboxPanelContent";
 import ClassicPortfolioView from "@/components/common/ClassicPortfolioView";
 import WorldErrorBoundary from "@/components/world/WorldErrorBoundary";
+import WorldMusic from "@/components/world/WorldMusic";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
 import { destinations } from "@/lib/destinations";
-import {
-  playDiscoveryComplete,
-  playPanelClose,
-  playSelectChime,
-  playTourStep,
-} from "@/lib/sound";
+import { playDiscoveryComplete, playPanelClose, playSelectChime } from "@/lib/sound";
 import WalkControls from "@/components/navigation/WalkControls";
 import type { WalkInput } from "@/lib/walk";
 import { SPAWN } from "@/lib/walk";
@@ -50,8 +46,6 @@ export default function WorldExperience() {
   const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>("night");
   const [ecoMode, setEcoMode] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const [tourActive, setTourActive] = useState(false);
-  const [tourIndex, setTourIndex] = useState(0);
   const inputRef = useRef<WalkInput>({ x: 0, z: 0 });
   const targetRef = useRef<LocationId | null>(null);
   const playerRef = useRef<PlayerPose>({ x: SPAWN.x, z: SPAWN.z, yaw: 0, moving: false });
@@ -60,24 +54,18 @@ export default function WorldExperience() {
   const mailboxDismissedRef = useRef(false);
 
   const selectDestination = useCallback(
-    (id: LocationId, isTour = false) => {
+    (id: LocationId) => {
       setMailboxOpen(false);
       mailboxDismissedRef.current = false;
       setSelectedId(id);
       setVisitedIds((prev) => {
         if (prev.includes(id)) {
-          if (isTour) {
-            playTourStep(soundEnabled);
-          } else {
-            playSelectChime(soundEnabled);
-          }
+          playSelectChime(soundEnabled);
           return prev;
         }
         const next = [...prev, id];
         if (next.length === destinations.length) {
           playDiscoveryComplete(soundEnabled);
-        } else if (isTour) {
-          playTourStep(soundEnabled);
         } else {
           playSelectChime(soundEnabled);
         }
@@ -123,7 +111,6 @@ export default function WorldExperience() {
     mailboxDismissedRef.current = false;
     setSelectedId(null);
     setMailboxOpen(true);
-    setTourActive(false);
     playSelectChime(soundEnabled);
   }, [soundEnabled]);
 
@@ -140,24 +127,18 @@ export default function WorldExperience() {
     []
   );
 
-  const handleWalkTo = useCallback((id: LocationId) => {
-    dismissedRef.current = null;
-    mailboxDismissedRef.current = false;
-    setMailboxOpen(false);
-    targetRef.current = id;
-    setTourActive(false);
-  }, []);
-
   const handleClosePanel = useCallback(() => {
     dismissedRef.current = selectedId;
     if (mailboxOpen) mailboxDismissedRef.current = true;
     setSelectedId(null);
     setMailboxOpen(false);
-    setTourActive(false);
     playPanelClose(soundEnabled);
   }, [mailboxOpen, selectedId, soundEnabled]);
 
-  const handleEnter = useCallback(() => setView("world"), []);
+  const handleEnter = useCallback(() => {
+    setView("world");
+    setSoundEnabled(true);
+  }, []);
   const handleClassic = useCallback(() => setView("classic"), []);
   const handleToggleTimeOfDay = useCallback(
     () => setTimeOfDay((prev) => (prev === "night" ? "day" : "night")),
@@ -172,34 +153,9 @@ export default function WorldExperience() {
     });
   }, []);
 
-  const handleStartTour = useCallback(() => {
-    setTourActive(true);
-    setTourIndex(0);
-    dismissedRef.current = null;
-    mailboxDismissedRef.current = false;
-    setMailboxOpen(false);
-    targetRef.current = destinations[0].id;
-  }, []);
-
-  const handleTourStep = useCallback((direction: -1 | 1) => {
-    setTourIndex((prev) => {
-      const next = (prev + direction + destinations.length) % destinations.length;
-      dismissedRef.current = null;
-      mailboxDismissedRef.current = false;
-      setMailboxOpen(false);
-      targetRef.current = destinations[next].id;
-      return next;
-    });
-  }, []);
-
-  const handleExitTour = useCallback(() => {
-    setTourActive(false);
-  }, []);
-
   const handleResetCamera = useCallback(() => {
     setSelectedId(null);
     setMailboxOpen(false);
-    setTourActive(false);
     dismissedRef.current = null;
     mailboxDismissedRef.current = false;
     targetRef.current = null;
@@ -250,39 +206,31 @@ export default function WorldExperience() {
               onMailboxNearby={handleMailboxNearby}
               mailboxSelected={mailboxOpen}
               onMailboxSelect={openMailbox}
-              onSelect={(id) => {
-                setTourActive(false);
-                selectDestination(id);
-              }}
+              onSelect={selectDestination}
               onReady={handleReady}
             />
           </WorldErrorBoundary>
         </div>
       )}
 
+      <WorldMusic active={view === "world" && canRenderWorld && soundEnabled} />
+
       {view === "world" && canRenderWorld && (
         <>
           <WorldHUD
             playerRef={playerRef}
-            selectedId={selectedId}
             visitedIds={visitedIds}
             timeOfDay={timeOfDay}
             ecoMode={ecoMode}
             soundEnabled={soundEnabled}
-            tourActive={tourActive}
-            tourIndex={tourIndex}
             onToggleTimeOfDay={handleToggleTimeOfDay}
             onToggleEcoMode={handleToggleEcoMode}
             onToggleSound={handleToggleSound}
-            onStartTour={handleStartTour}
-            onTourStep={handleTourStep}
-            onExitTour={handleExitTour}
-            onSelect={handleWalkTo}
             onResetCamera={handleResetCamera}
             onClassicView={handleClassic}
           />
 
-          <div className="absolute bottom-36 right-3 z-20 sm:bottom-28 sm:right-5">
+          <div className="absolute bottom-20 right-3 z-20 sm:bottom-16 sm:right-5">
             <WalkControls onHold={handleHold} />
           </div>
 

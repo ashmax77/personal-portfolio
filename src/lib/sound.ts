@@ -55,11 +55,6 @@ export function playPanelClose(enabled: boolean) {
   playTone(320, 0.1, "sine", 0.025, 0.04);
 }
 
-export function playTourStep(enabled: boolean) {
-  if (!enabled) return;
-  playTone(620, 0.12, "triangle", 0.035, 0);
-}
-
 export function playDiscoveryComplete(enabled: boolean) {
   if (!enabled) return;
   playTone(523.25, 0.12, "triangle", 0.04, 0);

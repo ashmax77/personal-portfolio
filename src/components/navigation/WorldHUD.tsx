@@ -4,8 +4,6 @@ import type { RefObject } from "react";
 import Link from "next/link";
 import {
   Check,
-  ChevronLeft,
-  ChevronRight,
   CodeXml,
   Compass,
   ExternalLink,
@@ -13,12 +11,10 @@ import {
   Leaf,
   Moon,
   MousePointerClick,
-  Navigation,
   RotateCcw,
   Sun,
   Volume2,
   VolumeX,
-  X,
   Zap,
 } from "lucide-react";
 import { profile } from "@/content/profile";
@@ -27,55 +23,38 @@ import type { LocationId } from "@/types/portfolio";
 import type { TimeOfDay } from "@/components/world/WorldAtmosphere";
 import type { PlayerPose } from "@/components/world/WorldCanvas";
 import WorldCompass from "./WorldCompass";
-import WorldNavigation from "./WorldNavigation";
 
 type WorldHUDProps = {
   playerRef: RefObject<PlayerPose>;
-  selectedId: LocationId | null;
   visitedIds: LocationId[];
   timeOfDay: TimeOfDay;
   ecoMode: boolean;
   soundEnabled: boolean;
-  tourActive: boolean;
-  tourIndex: number;
   onToggleTimeOfDay: () => void;
   onToggleEcoMode: () => void;
   onToggleSound: () => void;
-  onStartTour: () => void;
-  onTourStep: (direction: -1 | 1) => void;
-  onExitTour: () => void;
-  onSelect: (id: LocationId) => void;
   onResetCamera: () => void;
   onClassicView: () => void;
 };
 
 export default function WorldHUD({
   playerRef,
-  selectedId,
   visitedIds,
   timeOfDay,
   ecoMode,
   soundEnabled,
-  tourActive,
-  tourIndex,
   onToggleTimeOfDay,
   onToggleEcoMode,
   onToggleSound,
-  onStartTour,
-  onTourStep,
-  onExitTour,
-  onSelect,
   onResetCamera,
   onClassicView,
 }: WorldHUDProps) {
   const discoveredCount = visitedIds.length;
   const totalCount = destinations.length;
   const allDiscovered = discoveredCount >= totalCount;
-  const currentTourStop = destinations[tourIndex] ?? destinations[0];
 
   return (
     <>
-      {/* Top Bar */}
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-3 sm:p-5">
         <div className="hud-panel pointer-events-auto max-w-xs rounded-xl px-4 py-3 sm:max-w-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] tracking-[0.2em] text-cyan-400">
@@ -100,24 +79,12 @@ export default function WorldHUD({
         </div>
 
         <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-2">
-          {!tourActive && (
-            <button
-              type="button"
-              onClick={onStartTour}
-              title="Start a guided tour of all 6 destinations"
-              className="hud-panel inline-flex items-center gap-1.5 rounded-lg border-cyan-400/40 px-3 py-2 text-xs font-medium text-cyan-200 transition-colors hover:border-cyan-300 hover:text-white focus-visible:outline focus-visible:outline-cyan-400 sm:text-sm"
-            >
-              <Navigation className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
-              <span className="hidden sm:inline">Guided Tour</span>
-            </button>
-          )}
-
           <button
             type="button"
             onClick={onToggleSound}
             aria-pressed={soundEnabled}
-            title={soundEnabled ? "Mute UI sound effects" : "Enable subtle UI sound effects"}
-            aria-label={soundEnabled ? "Mute UI sound effects" : "Enable subtle UI sound effects"}
+            title={soundEnabled ? "Mute campus music and UI sounds" : "Play campus music and UI sounds"}
+            aria-label={soundEnabled ? "Mute campus music and UI sounds" : "Play campus music and UI sounds"}
             className="hud-panel inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs text-slate-200 transition-colors hover:text-cyan-200 focus-visible:outline focus-visible:outline-cyan-400 sm:text-sm"
           >
             {soundEnabled ? (
@@ -203,52 +170,9 @@ export default function WorldHUD({
         </div>
       </header>
 
-      {/* Top-Center First-Person Compass */}
-      {!tourActive && <WorldCompass playerRef={playerRef} />}
+      <WorldCompass playerRef={playerRef} />
 
-      {/* Guided Tour Controls */}
-      {tourActive && (
-        <div
-          role="region"
-          aria-label="Guided tour controls"
-          className="pointer-events-auto absolute left-1/2 top-20 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-cyan-400/40 bg-slate-950/90 px-3 py-1.5 shadow-lg backdrop-blur-md sm:top-24"
-        >
-          <span className="px-1 font-mono text-[11px] text-cyan-300">
-            TOUR {tourIndex + 1}/{totalCount} · {currentTourStop.label}
-          </span>
-          <button
-            type="button"
-            onClick={() => onTourStep(-1)}
-            aria-label="Previous tour stop"
-            className="rounded-full border border-slate-700 p-1 text-slate-200 hover:border-cyan-400 hover:text-cyan-200"
-          >
-            <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onTourStep(1)}
-            aria-label="Next tour stop"
-            className="rounded-full border border-slate-700 p-1 text-slate-200 hover:border-cyan-400 hover:text-cyan-200"
-          >
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={onExitTour}
-            aria-label="Exit guided tour"
-            className="rounded-full border border-slate-700 p-1 text-slate-400 hover:border-rose-400/60 hover:text-rose-200"
-          >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
-      )}
-
-      {/* Bottom Dock */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-end justify-between gap-3 p-3 sm:p-5">
-        <div className="pointer-events-auto max-w-full">
-          <WorldNavigation selectedId={selectedId} visitedIds={visitedIds} onSelect={onSelect} />
-        </div>
-
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-end justify-end gap-3 p-3 sm:p-5">
         <div className="pointer-events-auto flex items-center gap-2">
           <button
             type="button"
