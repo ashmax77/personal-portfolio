@@ -5,10 +5,10 @@ export const experience: ExperienceItem[] = [
     id: "garbo-lead",
     role: "Team Leader & Full-Stack Contributor",
     organization: "Garbo Smart Waste Platform (Group Project)",
-    period: "2026 — Present",
+    period: "2026",
     type: "leadership",
     summary:
-      "Coordinating architecture, sprint planning, and full-stack delivery across Next.js, Flutter, Spring Boot, and PostgreSQL.",
+      "Coordinated architecture, sprint planning, and full-stack delivery across Next.js, Flutter, Spring Boot, and PostgreSQL.",
     highlights: [
       "Defined API contracts and database schemas so web and mobile tracks could ship in parallel",
       "Implemented core backend services and operator dashboard components",

@@ -50,6 +50,7 @@ export default function WorldExperience() {
   const targetRef = useRef<LocationId | null>(null);
   const playerRef = useRef<PlayerPose>({ x: SPAWN.x, z: SPAWN.z, yaw: 0, moving: false });
   const keysRef = useRef({ forward: false, back: false, left: false, right: false });
+  const classicScrollRef = useRef<HTMLDivElement>(null);
   const dismissedRef = useRef<LocationId | null>(null);
   const mailboxDismissedRef = useRef(false);
 
@@ -164,6 +165,16 @@ export default function WorldExperience() {
   }, [soundEnabled]);
 
   useEffect(() => {
+    const clearKeys = () => {
+      keysRef.current = { forward: false, back: false, left: false, right: false };
+      syncInput();
+    };
+
+    if (view !== "world") {
+      clearKeys();
+      return;
+    }
+
     const setKey = (event: KeyboardEvent, pressed: boolean) => {
       const key = event.key.toLowerCase();
       if (key === "w" || key === "arrowup") keysRef.current.forward = pressed;
@@ -179,11 +190,56 @@ export default function WorldExperience() {
     const up = (event: KeyboardEvent) => setKey(event, false);
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
+    window.addEventListener("blur", clearKeys);
     return () => {
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", clearKeys);
+      clearKeys();
     };
-  }, [syncInput]);
+  }, [syncInput, view]);
+
+  useEffect(() => {
+    if (view !== "classic") return;
+
+    const scroller = classicScrollRef.current;
+    scroller?.focus({ preventScroll: true });
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!scroller || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
+        return;
+      }
+
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      // Native arrow scrolling only moves this overlay when focus is inside it.
+      // Opening Classic View leaves focus on the page, so scroll the overlay directly.
+      if (scroller.contains(document.activeElement)) return;
+
+      const page = Math.max(40, Math.round(scroller.clientHeight * 0.9));
+      if (event.key === "ArrowDown") scroller.scrollBy(0, 40);
+      else if (event.key === "ArrowUp") scroller.scrollBy(0, -40);
+      else if (event.key === "PageDown" || event.key === " ") scroller.scrollBy(0, page);
+      else if (event.key === "PageUp") scroller.scrollBy(0, -page);
+      else if (event.key === "Home") scroller.scrollTo(0, 0);
+      else if (event.key === "End") scroller.scrollTo(0, scroller.scrollHeight);
+      else return;
+
+      event.preventDefault();
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [view]);
 
   const canRenderWorld = webglSupported === true && !worldError;
   const showBoot = view === "boot" || (view === "world" && worldError);
@@ -288,7 +344,12 @@ export default function WorldExperience() {
       </AnimatePresence>
 
       {view === "classic" && (
-        <div className="absolute inset-0 z-[60] overflow-y-auto">
+        <div
+          ref={classicScrollRef}
+          tabIndex={-1}
+          aria-label="Classic View"
+          className="absolute inset-0 z-[60] overflow-y-auto outline-none"
+        >
           <ClassicPortfolioView
             onReturnToWorld={canRenderWorld ? () => setView(worldReady ? "world" : "boot") : undefined}
           />

@@ -12,6 +12,9 @@ test("Communication Hub experience matches the CV roles", () => {
     ]
   );
   assert.equal(experience[0].organization, "Garbo Smart Waste Platform (Group Project)");
+  assert.equal(experience[0].period, "2026");
+  assert.match(experience[0].summary, /^Coordinated /);
+  assert.equal(experience[0].summary.includes("Present"), false);
   assert.equal(experience[1].organization, "Faculty of IT, University of Moratuwa");
   assert.equal(experience[1].period, "2025 — Present");
   assert.match(experience[1].summary, /Faculty of IT/);

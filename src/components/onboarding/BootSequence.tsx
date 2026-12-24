@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import Image from "next/image";
 import { useReducedMotion } from "motion/react";
 import { AlertTriangle, LayoutList, Play, SkipForward } from "lucide-react";
 import BootHud from "@/components/onboarding/BootHud";
@@ -138,13 +137,10 @@ export default function BootSequence({
       aria-label="Ashen's World boot sequence"
       className="absolute inset-0 z-50 flex flex-col overflow-hidden p-4 sm:p-6"
     >
-      <Image
-        src="/images/boot-cipher-video.jpg"
+      <img
+        src={withBasePath("/images/boot-cipher-video.jpg")}
         alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
+        className="absolute inset-0 h-full w-full object-cover"
       />
       {!videoFailed && (
         <video
