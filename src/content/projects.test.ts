@@ -13,22 +13,37 @@ const completedSlugs = [
   "garbo",
 ];
 
-test("portfolio projects use short problem-and-outcome descriptions", () => {
+const cardBlurbs: Record<string, RegExp[]> = {
+  garbo: [/waste/i, /dashboard|operators/i, /routes|pickups/i],
+  aureli: [/finance/i, /spend/i, /budgets|bills/i],
+  "whatsapp-ordering": [/WhatsApp/i, /order/i, /menu|cart/i],
+  "dengue-early-warning": [/dengue/i, /district|forecast/i, /dashboard|photos/i],
+  shieldbot: [/insurance/i, /documents/i, /premium/i],
+  "student-performance-ml": [/at[- ]risk|academic/i, /grades/i, /review/i],
+  agrovision: [/leaf/i, /field/i, /Grad-CAM|lab/i],
+  movewell: [/clinic|physiotherapy/i, /Balapitiya/i, /book|reserve/i],
+  tradeflow: [/inventory/i, /stock/i, /prototype|procurement/i],
+  moranet: [/campus/i, /chat/i, /file/i],
+};
+
+test("project cards describe what each build does", () => {
   assert.equal(projects.length, 10);
 
   for (const project of projects) {
     assert.ok(project.tagline.length > 0);
-    assert.ok(project.description.length >= 80);
-    assert.ok(project.description.length <= 420);
-    assert.ok(project.problem && project.problem.length > 0);
-    assert.ok(project.role.length > 0);
-    assert.ok(project.contributions.length >= 2);
-    assert.equal(project.architectureSummary, undefined);
-    assert.equal(project.techDecisions, undefined);
-    assert.equal(project.implementationHighlights, undefined);
-    assert.equal(project.challenges, undefined);
-    assert.equal(project.lessonsLearned, undefined);
-    assert.equal(project.futureImprovements, undefined);
+    assert.ok(project.description.length >= 110, project.slug);
+    assert.ok(project.description.length <= 260, project.slug);
+    assert.notEqual(project.description, project.tagline, project.slug);
+    assert.equal(/\b(I|my|My|we|our|Our)\b/.test(project.description), false, project.slug);
+    assert.equal("role" in project, false, project.slug);
+    assert.equal("contributions" in project, false, project.slug);
+    assert.equal("explanation" in project, false, project.slug);
+
+    const expected = cardBlurbs[project.slug];
+    assert.ok(expected, project.slug);
+    for (const phrase of expected) {
+      assert.match(project.description, phrase, `${project.slug}: ${phrase}`);
+    }
   }
 });
 

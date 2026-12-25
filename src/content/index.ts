@@ -1,5 +1,5 @@
 export { profile } from "./profile";
-export { projects, featuredProjects, getProjectBySlug } from "./projects";
+export { projects, featuredProjects } from "./projects";
 export { skillCategories } from "./skills";
 export { education } from "./education";
 export { experience } from "./experience";

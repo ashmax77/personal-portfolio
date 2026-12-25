@@ -6,7 +6,7 @@ import ProjectsArchive from "@/components/projects/ProjectsArchive";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Short project write-ups for Ashen Imalsha across software, machine learning, and AI engineering, covering the problem, role, and outcome of each build.",
+    "Project cards for Ashen Imalsha across software, machine learning, and AI engineering, each describing what the build does.",
 };
 
 export default function ProjectsPage() {
@@ -20,7 +20,7 @@ export default function ProjectsPage() {
             Projects
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            Short write-ups of the problem, my role, and the outcome for each build.
+            Each card describes what the project does and who it is for.
           </p>
         </div>
 
