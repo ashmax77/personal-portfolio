@@ -13,7 +13,7 @@ type ProjectCardProps = {
 export default function ProjectCard({ project, compact = false }: ProjectCardProps) {
   return (
     <article className="hud-panel group flex flex-col justify-between overflow-hidden rounded-xl transition-colors hover:border-cyan-300/45">
-      <ProjectShot project={project} className="h-44 w-full object-cover object-top" />
+      <ProjectShot project={project} className="aspect-video w-full object-cover object-top" />
       <div className="flex flex-1 flex-col justify-between p-5">
       <div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -43,7 +43,7 @@ export default function ProjectCard({ project, compact = false }: ProjectCardPro
         </p>
 
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
-          {project.technologies.map((tech) => (
+          {(project.cardTechnologies ?? project.technologies).map((tech) => (
             <li
               key={tech}
               className="rounded border border-sky-400/20 bg-slate-950/70 px-2 py-0.5 font-mono text-[11px] text-slate-300"

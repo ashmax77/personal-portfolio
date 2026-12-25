@@ -13,7 +13,7 @@ export default function ProjectShot({
   return (
     <img
       src={withBasePath(project.thumbnail)}
-      alt={`${project.title} screenshot`}
+      alt={project.title}
       className={className}
     />
   );

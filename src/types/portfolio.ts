@@ -67,6 +67,7 @@ export interface Project {
   period: string;
   status: "completed" | "shipped" | "in-progress" | "prototype";
   technologies: string[];
+  cardTechnologies?: string[];
   contributions: string[];
   teamContributions?: string[];
   architectureSummary?: string;

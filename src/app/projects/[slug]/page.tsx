@@ -76,7 +76,7 @@ async function ProjectContent({
         <header className="hud-panel-strong space-y-5 overflow-hidden rounded-2xl p-6 sm:p-8">
           <ProjectShot
             project={project}
-            className="-mx-6 -mt-6 mb-1 max-h-[28rem] w-[calc(100%+3rem)] object-cover object-top sm:-mx-8 sm:-mt-8 sm:w-[calc(100%+4rem)]"
+            className="-mx-6 -mt-6 mb-1 aspect-video w-[calc(100%+3rem)] object-cover object-top sm:-mx-8 sm:-mt-8 sm:w-[calc(100%+4rem)]"
           />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-xs tracking-[0.2em] text-cyan-400">

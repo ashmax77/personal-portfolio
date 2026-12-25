@@ -16,6 +16,7 @@ export const projects: Project[] = [
     period: "2026",
     status: "completed",
     technologies: ["Next.js", "Flutter", "Spring Boot", "PostgreSQL", "REST APIs", "Tailwind CSS"],
+    cardTechnologies: ["Spring Boot", "Next.js", "Flutter", "PostgreSQL", "Docker", "AWS", "Tailwind CSS", "Firebase"],
     contributions: [
       "Led planning, architecture, and delivery across the web, mobile, and backend tracks",
       "Designed the PostgreSQL schema and built core Spring Boot APIs plus the operator dashboard",
@@ -26,7 +27,7 @@ export const projects: Project[] = [
     results: [
       "Completed a multi-client collection workflow for scheduling, assignment, and request tracking",
     ],
-    thumbnail: "/images/projects/garbo.png",
+    thumbnail: "/images/projects/garbo.jpg",
     github: "https://github.com/CodeMIndsUoM/Garbo_web_dashboard",
     featured: true,
   },
@@ -44,6 +45,7 @@ export const projects: Project[] = [
     period: "2026",
     status: "completed",
     technologies: ["Flutter", "Spring Boot", "PostgreSQL", "Supabase", "Firebase"],
+    cardTechnologies: ["Flutter", "Dart", "Spring Boot", "Java", "PostgreSQL", "Supabase", "Firebase", "Docker"],
     contributions: [
       "Built the Flutter client and Spring Boot APIs for the core money workflows",
       "Added bill reminders, budget alerts, and offline transaction sync",
@@ -51,7 +53,7 @@ export const projects: Project[] = [
     results: [
       "Completed a working finance app with a live backend and offline-safe transaction entry",
     ],
-    thumbnail: "/images/projects/aureli.png",
+    thumbnail: "/images/projects/aureli.jpg",
     github: "https://github.com/ashmax77/Aureli",
     featured: false,
   },
@@ -69,6 +71,7 @@ export const projects: Project[] = [
     period: "2026",
     status: "completed",
     technologies: ["Python", "FastAPI", "Node.js", "Gemini", "PostgreSQL", "Docker"],
+    cardTechnologies: ["Python", "FastAPI", "Node.js", "WhatsApp", "Gemini", "PostgreSQL", "Prometheus", "Docker", "Redis", "Baileys"],
     contributions: [
       "Connected WhatsApp messaging to grounded answers, cart building, and order confirmation",
       "Kept pricing, delivery checks, and order placement in deterministic backend tools",
@@ -76,6 +79,7 @@ export const projects: Project[] = [
     results: [
       "Live retrieval gate passed: Recall@4 59/63, Hit@1 62/63, and 0 internal leaks",
     ],
+    thumbnail: "/images/projects/whatsapp-ordering.jpg",
     github: "https://github.com/ashmax77/whatsapp-agent-ochestrate",
     featured: false,
   },
@@ -93,10 +97,12 @@ export const projects: Project[] = [
     period: "2026",
     status: "in-progress",
     technologies: ["Python", "FastAPI", "Next.js", "PyTorch", "PostgreSQL", "LangGraph"],
+    cardTechnologies: ["Python", "FastAPI", "PyTorch", "Next.js", "React Native", "TypeScript", "Tailwind CSS", "Docker", "AWS S3"],
     contributions: [
       "Worked on dengue forecasting and a multilingual assistant grounded in official guidance",
       "Helped shape tools for case forecasts, geospatial risk views, and habitat detection",
     ],
+    thumbnail: "/images/projects/dengue-early-warning.jpg",
     github: "https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka",
     featured: false,
   },
@@ -114,6 +120,7 @@ export const projects: Project[] = [
     period: "2026",
     status: "completed",
     technologies: ["Python", "OpenAI API", "Chroma", "BM25", "Sentence Transformers", "Gradio"],
+    cardTechnologies: ["Python", "OpenAI", "Chroma", "Gradio", "Hugging Face", "Jupyter", "uv"],
     contributions: [
       "Built hybrid retrieval, reranking, audience filtering, and cited answers",
       "Added guardrails and a deterministic premium calculator, then evaluated a fixed question set",
@@ -121,14 +128,14 @@ export const projects: Project[] = [
     results: [
       "Hit@6 100%, MRR 0.963, and guardrail pass rate 100% on the 20-question evaluation set",
     ],
-    thumbnail: "/images/projects/shieldbot.png",
+    thumbnail: "/images/projects/shieldbot.jpg",
     github: "https://github.com/ashmax77/ShieldBot",
     demo: "https://ashenimalsha7-shieldbot.hf.space",
     featured: true,
   },
   {
     slug: "student-performance-ml",
-    title: "Student Performance ML",
+    title: "Scholar-Guard",
     tagline: "Early-warning classifier for academically at-risk students",
     description:
       "Many student-grade models look accurate because they use later exam marks that would not exist at warning time. I built a leak-safe classifier on the UCI maths dataset, with SHAP explanations and a FastAPI plus Next.js review screen. At the chosen threshold the model caught 23 of 26 at-risk students in the held-out test set.",
@@ -140,6 +147,7 @@ export const projects: Project[] = [
     period: "2026",
     status: "completed",
     technologies: ["Python", "scikit-learn", "SHAP", "MLflow", "FastAPI", "Next.js", "Docker"],
+    cardTechnologies: ["Python", "scikit-learn", "Pandas", "SHAP", "MLflow", "FastAPI", "Next.js", "TypeScript", "Docker"],
     contributions: [
       "Built a leakage-safe pipeline that excludes term and final grades from the features",
       "Compared models, set a recall-focused threshold, and served explanations through an API and UI",
@@ -147,7 +155,7 @@ export const projects: Project[] = [
     results: [
       "Held-out recall 0.885 and F1 0.622 at threshold 0.36, with human review required on every prediction",
     ],
-    thumbnail: "/images/projects/student-performance-ml.png",
+    thumbnail: "/images/projects/scholar-guard.jpg",
     github: "https://github.com/ashmax77/student-performance-ml",
     featured: true,
   },
@@ -165,10 +173,12 @@ export const projects: Project[] = [
     period: "2026",
     status: "in-progress",
     technologies: ["Python", "PyTorch", "TorchVision", "OpenCV", "Grad-CAM"],
+    cardTechnologies: ["Python", "PyTorch", "OpenCV", "MLflow", "ONNX", "FastAPI", "Next.js", "Grad-CAM"],
     contributions: [
       "Defined the controlled-to-field evaluation setup for tomato and potato disease classes",
       "Set up model comparison, Grad-CAM review, and the planned FastAPI and Next.js demo path",
     ],
+    thumbnail: "/images/projects/agrovision.jpg",
     github: "https://github.com/ashmax77/AgroVision",
     featured: false,
   },
@@ -211,10 +221,12 @@ export const projects: Project[] = [
     period: "2026",
     status: "prototype",
     technologies: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Docker"],
+    cardTechnologies: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Docker"],
     contributions: [
       "Designed multi-tenant inventory, procurement workflows, and role-based access",
       "Planned the REST APIs, stock reservations, and workflow tests for the prototype",
     ],
+    thumbnail: "/images/projects/tradeflow.jpg",
     featured: false,
   },
   {
@@ -231,6 +243,7 @@ export const projects: Project[] = [
     period: "2026",
     status: "completed",
     technologies: ["Java 17", "Java NIO", "TCP", "UDP"],
+    cardTechnologies: ["Java", "Maven", "JUnit 5", "JavaScript", "HTML5", "CSS3", "Docker"],
     contributions: [
       "Built event-driven TCP chat and token-authorized file transfer on Java NIO",
       "Added UDP LAN discovery, role-based access control, and a console client",
@@ -238,7 +251,7 @@ export const projects: Project[] = [
     results: [
       "Completed a working campus network with chat, file transfer, discovery, and role checks",
     ],
-    thumbnail: "/images/projects/moranet.png",
+    thumbnail: "/images/projects/moranet.jpg",
     github: "https://github.com/ashmax77/MoraNET",
     featured: false,
   },
